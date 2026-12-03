@@ -1,0 +1,26 @@
+# Research
+
+Search for inputs that have public data before assuming them. A sourced input makes the whole simulation easier to trust. Tag it (S) and link the page in the output.
+
+## What to look up
+
+| Input | Where it shows up | Example query |
+|---|---|---|
+| Local minimum wage and payroll costs | Value of staff time | "UMP DKI Jakarta 2026" |
+| Market price of the product or service | Revenue per unit, lost revenue | "harga sewa laptop Jakarta per bulan" |
+| Real fraud or loss patterns in the industry | Size and cause of theft or default | "penggelapan rental KTP palsu" |
+| Payment fees (QRIS, virtual accounts, cards) | Operating cost, cost of deposits | "MDR QRIS 2026", "Xendit pricing virtual account" |
+| Messaging fees (WhatsApp Business API) | Operating cost of reminders | "WhatsApp API Indonesia utility rate" |
+| Identity verification prices | Operating cost of onboarding checks | "e-KYC price per verification" |
+| Data protection law and penalties | Risk of storing ID documents in chats | "UU PDP sanksi denda" |
+| Ready-made software prices | Comparison with a custom build | "Odoo pricing per user" |
+| Custom development and maintenance prices | Build cost, maintenance share | "biaya pembuatan web app custom" |
+| Industry benchmarks | Context for losses and targets | "rental fleet utilization benchmark", "ACFE report to the nations" |
+
+## How to use what you find
+
+- Prefer official pages (regulators, the vendor's own pricing page) over blogs. Note the date: fees and wages change every year.
+- When sources disagree, give the range and pick one figure, saying why.
+- Vendor surveys are evidence of a pattern, not of a rate. Say "vendor survey" next to them.
+- When nothing is found, keep the assumption, tag it (A), and add it to the questions for the owner.
+- Never fill a gap with a made-up citation or a guessed statistic.

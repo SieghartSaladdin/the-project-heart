@@ -1,0 +1,15 @@
+{
+  "name": "the-project-heart-marketplace",
+  "description": "Marketplace for The Project Heart plugin.",
+  "owner": {
+    "name": "Fafnir"
+  },
+  "plugins": [
+    {
+      "name": "the-project-heart",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Turn a business's costly problems into app features, and simulate the savings, new revenue, and payback."
+    }
+  ]
+}
