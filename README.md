@@ -12,12 +12,12 @@ You name a business type and a city. Either you fill in the details, or the skil
 
 The skill then writes one Markdown file, `docs/CASE-STUDY.md` by default:
 
-- **Opening and impact.** One sentence on what the project does, then staff hours freed, money recovered, running cost, and net saving per month.
+- **Opening.** One sentence on what the project does, without numbers, and a fictional or real label.
 1. **The business.** A fact table and a records table: what the business records in each operational area, where, and how fast it grows.
 2. **The problems.** A before and after table by operational area (stock, orders, billing, documents, and so on), the problems that survive the app relevance test and the Stage-0 filter with their monthly cost, and what a spreadsheet or SOP already fixes.
 3. **Solution decision.** Per problem: web app or agentic AI, and why not the other options. Plus an honest comparison with ready-made software for that niche.
-4. **What gets built.** Build order, MVP features, the main user flow, core data tables, and a small architecture diagram.
-5. **Savings simulation.** Verbatim output from `scripts/simulate.py`, including a web app versus AI agent comparison.
+4. **What gets built.** Build order, use case diagram, MVP features, the main user flow, core data tables, and a small architecture diagram. No targets or KPIs.
+5. **Impact.** Only after the solution: staff hours freed, money saved, running cost, and net per month, today and at twice the size, then a phase table (money, hours, status) and the verbatim `scripts/simulate.py` output, including a web app versus AI agent comparison.
 6. **Sources.** Every sourced figure with a link to the page that holds it.
 
 It also gives you a short block to paste into your project README. Ask for a deck and it turns the case study into slides (PPTX and PDF) following [antislop](https://github.com/miqdadbadjuber/anti-slop) rules for copy, visual design, and data; those rules apply to the deck only.

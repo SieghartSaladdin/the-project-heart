@@ -35,7 +35,7 @@ Name the most relevant ready-made software for the niche, its price with a sourc
 
 Write this for a developer reader. Keep it short.
 
-1. **Build order.** A table `Fase | Cakupan | Target 3 bulan`. MVP first (the web app core that the rest depends on), then extensions, then agents. No costs in this table.
+1. **Build order.** A table `Fase | Cakupan`. MVP first (the web app core that the rest depends on), then extensions, then agents. No costs, no targets or KPIs: whether a phase is built now, later, or held is decided in the impact section.
 2. **Use case diagram.** Who does what in the system. See "Use case diagram" below.
 3. **MVP features.** One line per feature, each tied to a problem by name. A feature with no problem does not go in.
 4. **User flow.** The main flow in 4 to 6 numbered steps, from the customer's or admin's point of view.

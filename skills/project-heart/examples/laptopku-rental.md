@@ -1,21 +1,8 @@
 # LaptopKu Rental: booking, denda, dan chat WhatsApp yang tidak lagi disalin manual
 
-> Web app untuk rental laptop yang membebaskan **70 jam kerja admin per bulan** dan menagih denda telat yang selama ini terlewat. Agen AI untuk chat WhatsApp ikut dihitung, tapi belum menutup biaya jalannya di volume sekarang.
+> Web app untuk rental laptop yang mengunci jadwal per nomor seri, mengganti salin chat ke Sheet dengan form booking, dan menghitung denda dari jam kembali. Agen AI untuk chat WhatsApp ikut dihitung, lalu ditunda.
 >
 > Studi kasus fiktif (Jakarta, 1 toko, 120 laptop). Upah, aturan WhatsApp, pajak, dan harga software diambil dari data publik; volume dan frekuensi masalah adalah asumsi. Tag: `(A)` asumsi, `(S)` bersumber, `(A/S)` gabungan.
-
-## Dampak sekilas
-
-| | Jam staf terbebas | Uang diselamatkan | Biaya jalan | Hemat bersih (uang) |
-|---|---:|---:|---:|---:|
-| Sekarang | **93 jam/bulan** | **+Rp2,51 jt/bulan** | Rp1,30 jt/bulan | **+Rp1,21 jt/bulan** |
-| Di 2x skala | 186 jam/bulan (1,1 orang) | +Rp5,02 jt/bulan | Rp2,67 jt/bulan | +Rp2,35 jt/bulan |
-
-| Fase | Yang dibangun | Hemat uang/bulan | Jam staf terbebas | Status |
-|---:|---|---:|---:|---|
-| 1 | Booking per nomor seri, serah terima, rekap otomatis | +Rp0,59 jt | 70 jam | Bangun sekarang |
-| 2 | Denda otomatis dan pengingat WhatsApp | +Rp1,51 jt | 0 | Bangun setelah fase 1 |
-| 3 | Agen AI penjawab chat WhatsApp | −Rp0,89 jt | 22 jam | Tunda: belum layak di volume ini |
 
 ## 1. Bisnisnya
 
@@ -72,11 +59,11 @@
 
 ## 4. Yang dibangun
 
-| Fase | Cakupan | Target 3 bulan |
-|---:|---|---|
-| 1 | MVP: booking per nomor seri, serah terima, rekap otomatis | 100% booking lewat sistem; double booking 0 kasus di musim ramai |
-| 2 | Denda otomatis dan pengingat WhatsApp | Minimal 85% denda telat tertagih |
-| 3 | Agen AI penjawab chat WhatsApp | Tunda. Dibangun kalau rata-rata waktu per chat ternyata 5 menit atau lebih (diukur dari log chat 1 bulan), atau kalau tarif pesan WhatsApp turun |
+| Fase | Cakupan |
+|---:|---|
+| 1 | MVP: booking per nomor seri, serah terima, rekap otomatis |
+| 2 | Denda otomatis dan pengingat WhatsApp |
+| 3 | Agen AI penjawab chat WhatsApp |
 
 **Use case**
 
@@ -150,7 +137,18 @@ flowchart LR
     Agent --> LLM["LLM API"]
 ```
 
-## 5. Simulasi penghematan
+## 5. Dampak
+
+| | Jam staf terbebas | Uang diselamatkan | Biaya jalan | Hemat bersih (uang) |
+|---|---:|---:|---:|---:|
+| Sekarang | **93 jam/bulan** | **+Rp2,51 jt/bulan** | Rp1,30 jt/bulan | **+Rp1,21 jt/bulan** |
+| Di 2x skala | 186 jam/bulan (1,1 orang) | +Rp5,02 jt/bulan | Rp2,67 jt/bulan | +Rp2,35 jt/bulan |
+
+| Fase | Yang dibangun | Hemat uang/bulan | Jam staf terbebas | Status |
+|---:|---|---:|---:|---|
+| 1 | Booking per nomor seri, serah terima, rekap otomatis | +Rp0,59 jt | 70 jam | Bangun sekarang |
+| 2 | Denda otomatis dan pengingat WhatsApp | +Rp1,51 jt | 0 | Bangun setelah fase 1 |
+| 3 | Agen AI penjawab chat WhatsApp | −Rp0,89 jt | 22 jam | Tunda: belum layak di volume ini |
 
 ### Dasar hitungan dan batas perbaikan
 

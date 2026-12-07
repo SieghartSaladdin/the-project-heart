@@ -10,6 +10,7 @@ The case study Markdown stays the source of truth. Every number on a slide comes
 
 - Use whatever deck tool the session has: the DeckCraft MCP, a pptx skill, or a slides artifact type.
 - Save the deck next to the case study (for example `docs/CASE-STUDY.pptx`) and export a PDF beside it. The PDF keeps fonts that the viewer's machine may not have.
+- Set the proofing language of all text to the deck's language (for example `id-ID` for Indonesian; in DeckCraft, `format.languageAll`). Otherwise PowerPoint underlines every word as a spelling error.
 - Check that the fonts you pick actually render in the tool. A renderer that lacks a font falls back silently, and the rendered check then no longer matches the file.
 
 ## Direction before building
@@ -26,16 +27,16 @@ One slide per section of the case study. Merge slides for a small project; never
 | No | Slide | What it shows |
 |---:|---|---|
 | 1 | Title | Business name, what the project does, and the label "fictional case study" with city and size |
-| 2 | Impact | One big number (usually staff hours) and two or three supporting numbers: money saved, running cost, net, and the people not hired at the growth factor |
-| 3 | The business | The fact table and the records table |
-| 4 | Problems by area | Before and after table: area, today, what breaks as it grows, after |
-| 5 | Cost per problem | Monthly cost per problem as bars drawn to scale, title phrased as the question the bars answer |
-| 6 | What is not built | `Cukup Excel/SOP` and `Di luar ranah aplikasi`, side by side |
-| 7 | Solution decision | Per problem: web app or agentic AI, and why not the other |
-| 8 | Web app versus agent | The two nets side by side; say plainly if the agent does not cover its running cost |
-| 9 | Build order | Phase, what is built, money saved, staff hours, status |
-| 10 | Use case | Actors and what each does in the system, later-phase use cases marked |
-| 11 | What gets built | Architecture diagram and the core data tables |
+| 2 | The business | The fact table and the records table |
+| 3 | Problems by area | Before and after table: area, today, what breaks as it grows, after |
+| 4 | Cost per problem | Monthly cost per problem as bars drawn to scale, title phrased as the question the bars answer |
+| 5 | What is not built | `Cukup Excel/SOP` and `Di luar ranah aplikasi`, side by side |
+| 6 | Solution decision | Per problem: web app or agentic AI, and why not the other |
+| 7 | Use case | Actors and what each does in the system, later-phase use cases marked |
+| 8 | What gets built | Architecture diagram and the core data tables |
+| 9 | Impact | Only after the solution: one big number (usually staff hours) and two or three supporting numbers: money saved, running cost, net, and the people not hired at the growth factor |
+| 10 | Web app versus agent | The two nets side by side; say plainly if the agent does not cover its running cost |
+| 11 | Build order | Phase, what is built, money saved, staff hours, status. No targets |
 | 12 | Assumptions | The sensitive assumptions and what happens if each changes |
 | 13 | Sources | Every sourced figure with publisher, date, and URL |
 
@@ -59,6 +60,7 @@ One slide per section of the case study. Merge slides for a small project; never
 - Bars are drawn to scale and labeled with their value. Staff time and money are told apart by a text label ("waktu staf, setara gaji"), not by color alone.
 - Negative results carry a minus sign and a word ("rugi"), not only a red color.
 - Tables keep only the columns that support the decision (what, how much, status). Muted header, thin rules, no zebra fills, no row menus.
+- No targets or KPIs ("target 3 bulan", "minimal 85%"). A phase is built now, built after another phase, or held with its condition.
 - Assumed numbers stay marked as assumptions; the assumptions and sources slides are not optional.
 
 ## Copy
@@ -80,4 +82,5 @@ Render every slide and look at it. Then report a pass or fail line for each item
 - Every number matches the case study and `simulate.py` output.
 - Footer and fictional label are on every slide after the title.
 - No em dashes, no buzzwords, no decorative icons or badges.
+- Proofing language set to the deck's language.
 - PPTX saved and PDF exported next to the case study.

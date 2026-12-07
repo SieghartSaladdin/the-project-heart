@@ -12,7 +12,7 @@ Reply in the user's language and write the case study in that language.
 ## Who it is for
 
 - **The user is a developer** looking for a project with a real reason to exist.
-- **The reader is someone opening the repo:** a recruiter, a client, or another developer. They give it a few seconds, so the top of the file has to carry the point, and the reasoning has to survive a reader who knows the business.
+- **The reader is someone opening the repo:** a recruiter, a client, or another developer. The file reads in the order of the reasoning: the business, its problems, the solution, what gets built, and only then the impact. The reasoning has to survive a reader who knows the business.
 
 ## Rules
 
@@ -95,7 +95,7 @@ Run all stages without stopping unless the user asks to review one:
 2. **Problems.** A before and after table by operational area, the problems that survive the relevance test and Stage 0 with their monthly cost, plus `Cukup Excel/SOP` and `Di luar ranah aplikasi`. See `references/workflow-problems.md`.
 3. **Solution decision.** Per problem: Excel/SOP, web app, or agentic AI, with the reason, and the ready-made comparison. See `references/solutions.md`.
 4. **What gets built.** Build order, use case diagram, MVP features, user flow, core data tables, and a small architecture diagram. See `references/solutions.md`.
-5. **Savings simulation.** `scripts/simulate.py` output verbatim. See `references/simulation.md`.
+5. **Impact.** The impact table and phase table, then the `scripts/simulate.py` output verbatim. See `references/simulation.md`.
 6. **Assumptions and sources.** Sensitive assumptions and a source table. See `references/research.md`.
 
 ## Output
@@ -108,7 +108,7 @@ If the user asks for a presentation of the case study, read `references/deck.md`
 
 Before handing over, check:
 
-- The top of the file is one opening sentence, the impact table, and the phase table (build what, money saved per phase, a 2 to 6 word status). No paragraph there: reasons, conditions, and design choices belong in the solution and build sections. All numbers match the `simulate.py` output.
+- The file opens with the title, one sentence on what the project does (no numbers), and the fictional or real label. The impact (impact table and phase table with money, hours, and a 2 to 6 word status) comes after the solution and build sections. No targets or KPIs anywhere. All numbers match the `simulate.py` output.
 - Every problem belongs to an operational area, passes the app relevance test, and survived Stage 0, no Stage-0 SOP fixes a problem that is still counted, and every lost-demand loss happens where capacity was idle.
 - The ready-made alternative is named with a price and a concrete gap.
 - The use case diagram covers every built feature, marks later-phase use cases, and has no use case without a feature.

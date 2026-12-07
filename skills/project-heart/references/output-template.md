@@ -5,22 +5,9 @@ Write the file in the user's language. The skeleton below is in Indonesian; tran
 ````markdown
 # <Nama project>: <apa yang dilakukan, dalam 4-8 kata>
 
-> <Satu kalimat yang menjual: masalah apa yang hilang dan seberapa besar. Contoh: "Web app dan agen AI untuk rental laptop yang membebaskan 93 jam kerja admin per bulan dan menagih denda yang selama ini terlewat.">
+> <Satu kalimat: apa yang dilakukan project ini, tanpa angka. Contoh: "Web app untuk rental laptop yang mengunci jadwal per nomor seri dan menghitung denda dari jam kembali.">
 >
 > <Label: Studi kasus fiktif / prediksi dari data publik / bisnis nyata, plus angka apa yang bersumber dan apa yang asumsi. Tag: `(A)` asumsi, `(S)` bersumber, `(A/S)` gabungan.>
-
-## Dampak sekilas
-
-| | Jam staf terbebas | Uang diselamatkan | Biaya jalan | Hemat bersih (uang) |
-|---|---:|---:|---:|---:|
-| Sekarang | **<jam>/bulan** | **<uang>/bulan** | <biaya>/bulan | **<bersih>/bulan** |
-| Di <g>x skala | <jam>/bulan (<orang> orang) | <uang>/bulan | <biaya>/bulan | <bersih>/bulan |
-
-| Fase | Yang dibangun | Hemat uang/bulan | Status |
-|---:|---|---:|---|
-| 1 | <cakupan, maks 8 kata> | <"Tambahan fase ini (uang)" dari simulate.py> | <2-6 kata: Bangun sekarang / Bangun setelah fase 1 / Tunda: ukur <apa> dulu> |
-
-<Tanpa paragraf di bagian ini. Alasan, syarat, dan pilihan desain (misalnya kenapa tidak pakai QRIS) masuk ke bagian 3 dan 4.>
 
 ## 1. Bisnisnya
 
@@ -64,9 +51,9 @@ Write the file in the user's language. The skeleton below is in Indonesian; tran
 
 ## 4. Yang dibangun
 
-| Fase | Cakupan | Target 3 bulan |
-|---:|---|---|
-| 1 | <MVP> | <1-2 metrik terukur> |
+| Fase | Cakupan |
+|---:|---|
+| 1 | <MVP: inti web app yang dibutuhkan fase lain> |
 
 **Use case**
 
@@ -101,9 +88,20 @@ flowchart LR
     <arsitektur singkat: web app, database, agen, layanan luar>
 ```
 
-## 5. Simulasi penghematan
+## 5. Dampak
 
-<Tempel seluruh keluaran scripts/simulate.py apa adanya.>
+| | Jam staf terbebas | Uang diselamatkan | Biaya jalan | Hemat bersih (uang) |
+|---|---:|---:|---:|---:|
+| Sekarang | **<jam>/bulan** | **<uang>/bulan** | <biaya>/bulan | **<bersih>/bulan** |
+| Di <g>x skala | <jam>/bulan (<orang> orang) | <uang>/bulan | <biaya>/bulan | <bersih>/bulan |
+
+| Fase | Yang dibangun | Hemat uang/bulan | Jam staf terbebas | Status |
+|---:|---|---:|---:|---|
+| 1 | <cakupan, maks 8 kata> | <"Tambahan fase ini (uang)" dari simulate.py> | <jam> | <2-6 kata: Bangun sekarang / Bangun setelah fase 1 / Tunda: <syarat>> |
+
+<Tanpa paragraf di sini. Tidak ada target bulanan atau KPI; statusnya cukup bangun, bangun setelah fase sebelumnya, atau tunda beserta syaratnya.>
+
+<Lalu tempel seluruh keluaran scripts/simulate.py apa adanya.>
 
 <Pilih salah satu penutup:>
 
