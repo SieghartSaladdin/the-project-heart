@@ -1,8 +1,8 @@
 # Stage 1: business profile
 
-Give the reader the business in one table, then make it feel real in three or four sentences. Every later figure builds on the volumes, headcount, and prices in this table.
+Two tables, no prose. The first says what the business is; the second says what it records. Every later figure builds on these volumes, headcount, and prices.
 
-## The table
+## Fact table
 
 | Parameter | Example (laptop rental) |
 |---|---|
@@ -14,18 +14,26 @@ Give the reader the business in one table, then make it feel real in three or fo
 | Utilisation | 1.800 of 3.600 unit-days rented (50%) (A) |
 | Current tools | WhatsApp chat, a shared Google Sheet, manual bank transfer checks |
 
-Keep arithmetic exact (never round `Rp73,50 jt` up to `Rp74 jt`) and tag every input. Add a utilisation row whenever lost demand might be counted later, because it decides whether a lost booking is a real loss.
+Keep arithmetic exact (never round `Rp73,50 jt` up to `Rp74 jt`) and tag every input. Add a utilisation row whenever lost demand might be counted later.
 
-## A day at the business
+## Records table
 
-Three or four plain sentences that show the problem from the inside, using only facts from the table. No founder backstory, no feelings, no invented quotes. For example:
+One row per record the business keeps, grouped by operational area (see `workflow-problems.md`):
 
-> At 21:00 a student asks on WhatsApp whether a high-spec laptop is free tomorrow. The admin on duty has gone home, so the message waits until 08:00, and by then the student has rented elsewhere. In the morning three admins copy the night's chats into the Sheet while new chats keep coming in.
+| Area | Record | Kept in | Now | Added per month |
+|---|---|---|---:|---:|
+| Stock and schedule | Units by serial, spec, status | Google Sheet | 120 | 2 |
+| Orders and bookings | Bookings and deposits | WhatsApp chat, copied to the Sheet | (A) | 300 |
+| Customers and documents | ID cards | Admin phone gallery | (A) | 300 |
+| Billing and payments | Transfer proofs | WhatsApp chat | (A) | 300 |
+| Condition and service | Handover photos, service notes | Phone gallery, technician's notebook | (A) | 300 |
+
+Tag estimated volumes (A). Leave out records that play no part in any problem.
 
 ## Real, predicted, or fictional
 
 - **Real business:** owner figures are tagged (S: pemilik); missing ones are (A).
-- **Predicted:** built from lean research (`research.md`), with links for (S) and visible proxy calculations for (A/S).
+- **Predicted:** built from lean research (`research.md`), with links for (S) and visible proxy calculations for (A/S). Keep every detail the user gave (segments, focus, contract types).
 - **Fictional:** say so in the opening line, and still anchor the wage, market price, and tool fees to public data.
 
-Most portfolio case studies are predicted or fictional. The label is not a weakness: it shows the developer knows the difference.
+No stories, scenes, or "a day at the business" paragraphs anywhere in the case study.

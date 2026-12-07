@@ -21,9 +21,14 @@ Input JSON (amounts in one unit, for example millions of rupiah):
   "phases": [                # optional build order (MVP first)
     {"phase": 1, "name": "MVP booking dan serah terima"}
   ],
+  "growth": 2,               # optional, default 2: the "business at N times its size" scenario
   "opex_breakdown": [        # running cost per month: servers, APIs, fees
     {"item": "Server", "calc": "VPS + backup (A)", "value": 0.45,
-     "phase": 1, "solution": "webapp"}
+     "phase": 1, "solution": "webapp"},
+    {"item": "LLM API", "value": 0.27, "solution": "agent",
+     "scales": true},        # grows with volume in the growth scenario
+    {"item": "WhatsApp API", "value": 0.62, "solution": "agent",
+     "growth_value": 1.61}   # exact value at growth (for free tiers and steps)
   ],
   "items": [
     {
@@ -47,6 +52,12 @@ the margin, not the selling price); "cost" is money spent or lost;
 Staff time is shown next to cash, never mixed into it, because it only
 becomes money when the business avoids a hire, cuts a shift, or uses the
 hours for paid work.
+
+The growth scenario multiplies every problem (volume grows, so do the
+losses and the hours) and every running cost marked "scales"; a cost with
+"growth_value" uses that value; any other cost stays fixed. Freed hours are
+also shown as people (173 working hours a month each), the hire the
+business avoids at that size.
 """
 
 import json
@@ -80,6 +91,11 @@ LABELS = {
         "s_net_cash": "Bersih (uang)", "s_net_all": "Bersih (uang + waktu staf)",
         "sol_negative": "{sol} belum menutup biaya jalannya sendiri ({net}/bulan bahkan setelah waktu staf dihitung), jadi bagian ini perlu volume lebih besar atau dibuang dari cakupan.",
         "sol_staff_only": "{sol} hanya untung kalau waktu staf dihitung ({net_cash}/bulan dari uang saja), jadi manfaatnya bergantung pada apakah jam yang terbebas benar-benar dipakai.",
+        "growth_title": "Saat bisnis {g} kali lebih besar",
+        "now": "Sekarang", "at_growth": "Di {g}x skala",
+        "g_hours": "Jam staf terbebas per bulan", "g_people": "Setara orang (173 jam/bulan)",
+        "g_cash": "Uang diselamatkan", "g_staff": "Waktu staf, setara gaji",
+        "growth_note": "Di {g}x skala, pekerjaan yang diambil alih aplikasi setara {people} orang ({staff}/bulan). Tanpa aplikasi, bisnis perlu merekrut sebanyak itu; dengan aplikasi, rekrutmen itu tidak perlu, dan di titik itu waktu staf benar-benar jadi uang.",
         "phases_title": "Hasil per fase (kumulatif)",
         "until_phase": "Sampai fase", "phase_added_cash": "Tambahan fase ini (uang)", "phase_added": "Tambahan fase ini (uang + waktu staf)",
         "phase_weak": "Fase {k} menambah {added}/bulan (uang + waktu staf), jadi fase ini sebaiknya ditunda sampai volumenya naik.",
@@ -115,6 +131,11 @@ LABELS = {
         "s_net_cash": "Net (money)", "s_net_all": "Net (money + staff time)",
         "sol_negative": "{sol} does not cover its own running cost ({net}/month even with staff time), so it needs more volume or should leave the scope.",
         "sol_staff_only": "{sol} only pays off when staff time counts ({net_cash}/month in money alone), so its value depends on the freed hours being used.",
+        "growth_title": "When the business is {g} times larger",
+        "now": "Now", "at_growth": "At {g}x scale",
+        "g_hours": "Staff hours freed per month", "g_people": "People equivalent (173 h/month)",
+        "g_cash": "Money saved", "g_staff": "Staff time, at wage cost",
+        "growth_note": "At {g}x scale, the work the app takes over equals {people} people ({staff}/month). Without the app the business would hire that many; with it, that hire is avoided, and at that point staff time becomes real money.",
         "phases_title": "Result per phase (cumulative)",
         "until_phase": "Up to phase", "phase_added_cash": "Added by this phase (money)", "phase_added": "Added by this phase (money + staff time)",
         "phase_weak": "Phase {k} adds {added}/month (money + staff time), so it should wait until volume grows.",
@@ -233,6 +254,16 @@ def main(path):
         if any(word in label.lower() for word in ("maintenance", "perawatan", "jasa", "build", "bangun")):
             warnings.append(f"opex '{label}': developer labour is not a running cost, keep only infrastructure and third-party fees")
     opex = round(sum(float(b["value"]) for b in breakdown), 4)
+    growth = float(data.get("growth", 2))
+    if growth <= 1:
+        warnings.append("growth must be larger than 1")
+
+    def opex_at_growth(b):
+        if "growth_value" in b:
+            return float(b["growth_value"])
+        if b.get("scales"):
+            return float(b["value"]) * growth
+        return float(b["value"])
     if "opex_monthly" in data and abs(float(data["opex_monthly"]) - opex) > 0.005:
         warnings.append(f"opex_monthly {data['opex_monthly']} differs from the breakdown total {opex}")
 
@@ -327,6 +358,28 @@ def main(path):
                 notes.append(L["sol_staff_only"].format(sol=L[s], net_cash=fmt(s_net_cash, cfg, sign=True)))
         if notes:
             out.append("\n" + " ".join(notes))
+
+    if rows and growth > 1:
+        g_txt = fmt(growth, cfg, money=False, digits=1).rstrip("0").rstrip(cfg["decimal"])
+        g_cash, g_staff = cash * growth, staff * growth
+        g_hours = hours * growth
+        g_opex = sum(opex_at_growth(b) for b in breakdown)
+        out.append(f"\n{h} {L['growth_title'].format(g=g_txt)}\n")
+        out.append(f"| | {L['now']} | {L['at_growth'].format(g=g_txt)} |")
+        out.append("|---|---:|---:|")
+        if hours:
+            out.append(f"| {L['g_hours']} | {fmt(hours, cfg, money=False, digits=0)} | {fmt(g_hours, cfg, money=False, digits=0)} |")
+            out.append(f"| {L['g_people']} | {fmt(hours / 173, cfg, money=False, digits=1)} | {fmt(g_hours / 173, cfg, money=False, digits=1)} |")
+        out.append(f"| {L['g_cash']} | {fmt(cash, cfg, sign=True)} | {fmt(g_cash, cfg, sign=True)} |")
+        if staff:
+            out.append(f"| {L['g_staff']} | ({fmt(staff, cfg, sign=True)}) | ({fmt(g_staff, cfg, sign=True)}) |")
+        out.append(f"| {L['opex']} | {fmt(-opex, cfg)} | {fmt(-g_opex, cfg)} |")
+        out.append(f"| **{L['net_cash']}** | **{fmt(net_cash, cfg, sign=True)}** | **{fmt(g_cash - g_opex, cfg, sign=True)}** |")
+        if staff:
+            out.append(f"| **{L['net_all']}** | **{fmt(net_all, cfg, sign=True)}** | **{fmt(g_cash + g_staff - g_opex, cfg, sign=True)}** |")
+        if hours:
+            out.append("\n" + L["growth_note"].format(
+                g=g_txt, people=fmt(g_hours / 173, cfg, money=False, digits=1), staff=fmt(g_staff, cfg)))
 
     if len(phases) > 1:
         out.append(f"\n{h} {L['phases_title']}\n")

@@ -1,71 +1,76 @@
 # Stage 2: problems
 
-Find problems by walking the business cycle, not by listing features. Then filter out what free tools, SOPs, or outside risks own, and check that every surviving loss is real.
+An app stores, finds, links, locks, and computes records. So find problems in the records the business keeps, not in money leaks or sales stories. Start from the operational areas, list what each area records, and ask what breaks when the business grows.
 
-## Walk the cycle
+## 1. Operational areas
 
-Follow one full cycle (for a rental: enquiry → booking → handover → return → billing → daily recap) and ask at each step:
+Pick the 4 to 6 areas this business actually runs. Most small businesses use some of these:
 
-1. Who does it, with which tool?
-2. What breaks at real volume or when several people work at once?
-3. How often, and what does one occurrence cost in money or minutes?
+| Area | Typical records |
+|---|---|
+| Stock and schedule | Items or units (by serial when they are rented), status, availability by date |
+| Orders and bookings | Orders, bookings, deposits, who handled them |
+| Customers and documents | Customer data, ID cards, purchase orders, signed handover forms (BAST) |
+| Contracts | Contract terms, end dates, units per contract, swaps, extensions |
+| Billing and payments | Invoices, payments, transfer proofs, overdue balances |
+| Condition and service | Handover photos, damage, service history per unit |
+| Reporting and bookkeeping | Daily recap, month-end closing, profit per item |
+| Customer questions | Repeated questions about stock, price, and terms |
 
-## Where conventional tools break
+## 2. Records per area
 
-Use this as a prompt, and keep only gaps that fit the business's actual scale.
+For each area, fill one row of the records table in the business profile: what is recorded, where it is kept today (paper, Google Sheet, Drive folder, WhatsApp chat, phone gallery), how many exist now, and how many are added per month. These volumes drive every later number.
 
-| Starting point | Typical gap | Usually solved by |
-|---|---|---|
-| Paper, Excel, WhatsApp | Several staff book the same item at once (double booking) | Web app |
-| Paper, Excel, WhatsApp | Fines, extensions, or extra charges not billed because nobody tracks the time | Web app |
-| Paper, Excel, WhatsApp | Hours spent copying chats into the Sheet and matching bank transfers | Web app |
-| Paper, Excel, WhatsApp | Edits and discounts with no trail or approval | Web app |
-| Any | Many repeated chats about stock, price, and terms | Agentic AI |
-| Any | Enquiries outside working hours lost while stock is idle | Agentic AI |
-| Any | Free-form documents or photos read and typed in by hand at high volume | Agentic AI |
-| Existing web app | Staff still answer customers by hand using data the app already has | Agentic AI |
-| Existing web app | Staff still decide routine cases (approve, assign, follow up) by reading records | Agentic AI |
+## 3. Growth test
 
-## Stage-0 filter
+Ask what breaks first when the business is twice its size (or the growth factor the developer picked). Look for these signs:
 
-Test every problem against a disciplined Google Sheet (`XLOOKUP`, `SUMIF`, conditional formatting), a Google Form with required uploads, and a basic SOP, all at zero cost.
+- **Two sources of truth:** the same record lives in a chat, a Sheet, and someone's memory, and they disagree.
+- **No lock:** several people change the same record at once (two admins promise the same unit).
+- **Manual work per record:** every new record means typing, copying, or checking by hand, so hours grow with volume.
+- **Search:** finding a document (an ID card, a contract, a BAST) means scrolling a chat or a gallery.
+- **Computation by hand:** fines, prorated invoices, and month-end totals are calculated per record.
+- **One person as the system:** only the owner or the bookkeeper knows how the numbers fit together.
+
+A problem is the area plus the sign that breaks, stated in one line. For example "Stock and schedule: two admins edit one Sheet, so the same i7 unit is promised twice for a batch order."
+
+## 4. App relevance test
+
+Keep a problem only if the fix is storing, finding, linking, locking, or computing records, or reading free-form input (chat, photos, PDFs). Drop or move these:
+
+- Sales speed, negotiation, pricing, discounts given by people, marketing, and staff discipline: an SOP or a management decision, not an app. List them under `Cukup Excel/SOP` or leave them out.
+- Theft, weak demand, prices above market, supplier delays: list under `Di luar ranah aplikasi`.
+
+## 5. Stage-0 filter
+
+Test every kept problem against a disciplined Google Sheet (`XLOOKUP`, `SUMIF`, conditional formatting), a Google Form with required uploads, and a basic SOP, all at zero cost.
 
 | Result | Examples | Action |
 |---|---|---|
-| Stage 0 solves 70% or more | Handover photos (Form with 3 required photos), service reminders (`=TODAY()-date`), deposit rules, one admin keeping a booking sheet | List under `Cukup Excel/SOP`. Not built, not simulated. |
+| Stage 0 solves 70% or more | Handover photos (Form with required photos to Drive), ID cards uploaded through a Form instead of a phone gallery, service reminders (`=TODAY()-date`), one admin keeping a booking sheet, a handful of monthly invoices from a template | List under `Cukup Excel/SOP`. Not built, not simulated. |
 | Partial fix | A fine formula in the Sheet catches most late fees, but shift changes still lose some | Deduct the Stage-0 share in `calc`, simulate only the residual. |
-| Needs software | Locking bookings across several staff, automatic charges from recorded times, replies at volume or at night | Keep and simulate. |
-| Exists with any tool | Theft, weak demand, prices above market, supplier delays | List under `Di luar ranah aplikasi`. |
+| Needs software | Locking units across several staff, charges computed from recorded times, invoices built from contract and swap records, free-form input at volume | Keep and simulate. |
+
+## 6. Check against the niche
+
+Run one search for the common problems of this kind of business with manual tools (for example "masalah usaha rental laptop manual"). The kept problems should match what operators, vendors, and student theses commonly report. A problem nobody reports needs a stronger reason to stay.
+
+## 7. Measuring a problem
+
+- **Staff hours:** minutes per record × records per month, valued at what the business pays per hour. This is the main measure.
+- **Money:** only when a record error directly causes it: a fine never billed because the return time was not recorded, a substitute unit rented because the same unit was promised twice, an extension never invoiced because the end date was not tracked.
+- **Lost sales** count only when the customer could not get data the business has (availability, price) and the item was idle at that time. Never estimate "clients who left because we were slow".
+- **Growth:** the simulation repeats the numbers at the growth factor and shows the freed hours as people the business does not need to hire.
 
 ## Logic checks
 
-Run these before any number goes into the simulation. A reviewer who knows the business will look for exactly these.
+- **Consistency:** no SOP listed under `Cukup Excel/SOP` may fix a problem that is still counted.
+- **Displaced demand:** a double-booked or held item costs money only when someone else wanted it or a paid substitute was needed.
+- **No double counting:** if two problems share one cause, split the minutes or cases so each is counted once.
+- **Earlier phases first:** a later phase's loss is what remains after the earlier phases and Stage 0.
 
-- **Consistency:** no SOP listed under `Cukup Excel/SOP` may fix a problem that is still counted. If "require a deposit" is listed, ghost bookings cannot also be a loss.
-- **Displaced demand:** a held, double-booked, or cancelled slot costs money only when someone else wanted it or a paid substitute was needed. Check utilisation: at 35% occupancy, a held slot rarely blocks anyone.
-- **Idle capacity:** lost demand (an unanswered enquiry) counts only when the item was free at that time.
-- **No double counting:** if two problems share one cause (for example chat copying and chat answering), split the minutes or cases so each is counted once.
-- **Earlier phases first:** a later phase's loss is what remains after the earlier phases and Stage 0. If the phase-1 booking page is public, some night customers book there without the agent; count only those who would not.
-- **Discounts versus theft:** discounts or free hours given without approval are a `cost` the app can stop. Cash taken from the till is theft and stays under `Di luar ranah aplikasi`.
-- **Real source of the loss:** a benchmark such as the ACFE Report to the Nations covers fraud of every kind. A slice of it (for example 0,5% of revenue) is your assumption, tagged (A), and excludes theft.
+## Output of this stage
 
-## Workflow diagram
-
-One Mermaid `flowchart LR` of the cycle, showing where today's tools break and what the new system changes. Keep node labels short (3 to 6 words), always in double quotes, with no HTML or raw `>` inside.
-
-```mermaid
-flowchart LR
-    subgraph Now["Sekarang: WA + Google Sheet"]
-        N1["Chat masuk: malam tak dibalas"] --> N2["Salin ke Sheet: bentrok jadwal"]
-        N2 --> N3["Kembali telat: denda terlewat"]
-    end
-    subgraph New["Sesudah: web app + agen AI"]
-        T1["Agen AI balas 24 jam"] --> T2["Kalender kunci nomor seri"]
-        T2 --> T3["Denda dihitung otomatis"]
-    end
-    Now ==> New
-```
-
-## Rank the problems
-
-List the surviving problems from largest to smallest monthly loss (keep 3 to 6), using the same names in every later section. Put the `Cukup Excel/SOP` and `Di luar ranah aplikasi` callouts right under the list.
+1. The before and after table by area: `Area | Sekarang (manual) | Yang kacau saat tumbuh | Sesudah (web app / agen AI)`, one row per area that has a kept problem. Short phrases, no stories.
+2. The kept problems with their monthly cost, largest first, using the same names everywhere after.
+3. The `Cukup Excel/SOP` and `Di luar ranah aplikasi` callouts.

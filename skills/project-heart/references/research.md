@@ -15,9 +15,9 @@ Research only the inputs that move the result. Problem types can be found online
 |---|---|---|
 | Local minimum wage (UMP/UMK) | Values staff time, the biggest saving in most projects | "UMP DKI Jakarta 2026" |
 | Core price and typical size | Sets revenue and the size of lost sales | "harga sewa laptop harian Jakarta" |
+| Common problems of the niche with manual tools | Confirms the kept problems are the ones operators actually report | "masalah usaha rental laptop manual" |
 | Ready-made software for the niche | The honest comparison the case study needs | "rental software pricing", "aplikasi kasir rental" |
 | Fees of the tools the solution uses | Sets running cost | "WhatsApp Business Platform pricing Indonesia", "MDR QRIS 2026" |
-| Common problems in the niche (optional) | Confirms the problem types are real | "masalah usaha rental laptop manual" |
 
 ## Not worth searching
 

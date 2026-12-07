@@ -42,6 +42,10 @@ loss after = loss before × (1 − rate)
 
 Every item also has `solution`: `webapp` or `agent`. Problems listed under `Cukup Excel/SOP` are not in the JSON.
 
+## Growth scenario
+
+Set `growth` in the JSON (default 2). The script multiplies every problem by it, because more records mean more hours and more errors, and shows the freed hours as people (173 hours a month each). Running costs stay fixed unless marked: `"scales": true` for costs that grow with volume (LLM per chat, messages), or `"growth_value"` for an exact figure when a free tier or price step makes the cost non-linear (WhatsApp's 1.000 free service messages, for example). The people figure is the hire avoided at that size, and the case study's impact table shows it next to today's numbers.
+
 ## Running cost
 
 Give every `opex_breakdown` line its `solution` and `phase`, so the script can compare web app against agent and show each phase.
@@ -64,8 +68,9 @@ It prints, under `###` headings:
 3. Running cost per month
 4. Monthly totals: money saved, staff time with hours, running cost, net (money only) and net (money + staff time)
 5. Web app versus AI agent (when both appear), with a note if one does not cover its own running cost
-6. Result per phase (when there are two or more phases)
-7. One closing sentence
+6. The growth scenario: now versus at the growth factor, with hours, people, money, and running cost
+7. Result per phase (when there are two or more phases)
+8. One closing sentence
 
 It exits with code 1 and prints warnings to stderr on negative values, undefined phases, unknown solution types, worsening losses, build costs, or labour in running cost. Fix every warning before pasting.
 

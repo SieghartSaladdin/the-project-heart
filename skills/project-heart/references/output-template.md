@@ -11,9 +11,10 @@ Write the file in the user's language. The skeleton below is in Indonesian; tran
 
 ## Dampak sekilas
 
-| Jam admin terbebas | Uang diselamatkan | Biaya jalan | Hemat bersih (uang) |
-|---:|---:|---:|---:|
-| **<jam>/bulan** | **<uang>/bulan** | <biaya>/bulan | **<bersih>/bulan** |
+| | Jam staf terbebas | Uang diselamatkan | Biaya jalan | Hemat bersih (uang) |
+|---|---:|---:|---:|---:|
+| Sekarang | **<jam>/bulan** | **<uang>/bulan** | <biaya>/bulan | **<bersih>/bulan** |
+| Di <g>x skala | <jam>/bulan (<orang> orang) | <uang>/bulan | <biaya>/bulan | <bersih>/bulan |
 
 | Fase | Yang dibangun | Hemat uang/bulan | Status |
 |---:|---|---:|---|
@@ -33,22 +34,15 @@ Write the file in the user's language. The skeleton below is in Indonesian; tran
 | Utilisasi | <terpakai dari kapasitas, jika ada kerugian permintaan> |
 | Alat sekarang | |
 
-<3-4 kalimat "sehari di bisnis ini", hanya dari fakta di tabel.>
+| Area | Catatan | Disimpan di | Sekarang | Tambah/bulan |
+|---|---|---|---:|---:|
+| <area operasional> | <apa yang dicatat> | <kertas / Sheet / folder Drive / chat WA / galeri HP> | | |
 
 ## 2. Masalahnya
 
-```mermaid
-flowchart LR
-    subgraph Now["Sekarang: <alat saat ini>"]
-        N1["<Tahap>: <titik gagal>"] --> N2["<Tahap>: <titik gagal>"]
-        N2 --> N3["<Tahap>: <titik gagal>"]
-    end
-    subgraph New["Sesudah: <solusi>"]
-        T1["<Perubahan 1>"] --> T2["<Perubahan 2>"]
-        T2 --> T3["<Perubahan 3>"]
-    end
-    Now ==> New
-```
+| Area | Sekarang (manual) | Yang kacau saat tumbuh | Sesudah |
+|---|---|---|---|
+| <area> | <alat dan cara sekarang, frasa pendek> | <tanda yang rusak: dua sumber data, tidak ada kunci, kerja manual per catatan, susah dicari, hitung manual> | <Web app / Agen AI: apa yang berubah> |
 
 | No | Masalah | Di mana macetnya | Rugi/bulan |
 |---:|---|---|---:|

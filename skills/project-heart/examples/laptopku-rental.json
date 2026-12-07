@@ -4,9 +4,18 @@
   "unit": "jt",
   "decimal": ",",
   "phases": [
-    {"phase": 1, "name": "MVP: booking per nomor seri, serah terima, rekap otomatis"},
-    {"phase": 2, "name": "Denda otomatis dan pengingat WhatsApp"},
-    {"phase": 3, "name": "Agen AI penjawab chat WhatsApp"}
+    {
+      "phase": 1,
+      "name": "MVP: booking per nomor seri, serah terima, rekap otomatis"
+    },
+    {
+      "phase": 2,
+      "name": "Denda otomatis dan pengingat WhatsApp"
+    },
+    {
+      "phase": 3,
+      "name": "Agen AI penjawab chat WhatsApp"
+    }
   ],
   "opex_breakdown": [
     {
@@ -14,12 +23,13 @@
       "solution": "webapp",
       "phase": 1,
       "calc": "VPS 2 GB + PostgreSQL + domain + backup harian (A)",
-      "value": 0.30
+      "value": 0.3
     },
     {
       "item": "WhatsApp API: template pengingat",
       "solution": "webapp",
       "phase": 2,
+      "scales": true,
       "calc": "300 pesan utility/bln (A) × USD 0,02 (A, cek rate card Meta) × Rp16.500 (A) × 1,11 ([PPN PMSE efektif 11%](https://pajak.go.id/id/tentang-pajak/digital), S) = Rp0,11 jt (A/S)",
       "value": 0.11
     },
@@ -27,15 +37,17 @@
       "item": "WhatsApp API: balasan agen",
       "solution": "agent",
       "phase": 3,
-      "calc": "1.100 chat × 3 balasan = 3.300 pesan layanan/bln (A) − 1.000 gratis ([Meta, berlaku 1 Okt 2026](https://developers.facebook.com/docs/whatsapp/pricing), S) = 2.300 × USD 0,02 (A) × Rp16.500 (A) × 1,11 (S) = Rp0,84 jt (A/S)",
-      "value": 0.84
+      "growth_value": 1.61,
+      "calc": "900 chat × 3 balasan = 2.700 pesan layanan/bln (A) − 1.000 gratis ([Meta, berlaku 1 Okt 2026](https://developers.facebook.com/docs/whatsapp/pricing), S) = 1.700 × USD 0,02 (A) × Rp16.500 (A) × 1,11 (S) = Rp0,62 jt (A/S); di 2x skala 4.400 × tarif yang sama = Rp1,61 jt",
+      "value": 0.62
     },
     {
       "item": "API LLM agen",
       "solution": "agent",
       "phase": 3,
-      "calc": "1.100 chat/bln (A) × Rp300/chat (A)",
-      "value": 0.33
+      "scales": true,
+      "calc": "900 chat/bln (A) × Rp300/chat (A)",
+      "value": 0.27
     }
   ],
   "items": [
@@ -56,7 +68,7 @@
       "feature": "Denda dihitung otomatis dari jam kembali, pengingat H-1, dan tagihan terbuka per penyewa",
       "solution": "webapp",
       "type": "revenue",
-      "before": 2.70,
+      "before": 2.7,
       "rate": 0.6,
       "phase": 2,
       "calc": "60 kasus telat/bln (A) × 1,5 hari × Rp100 rb = Rp9,00 jt; rumus denda di Sheet + SOP tagih saat kembali sudah menagih 70% (Stage 0), sisa 30% lolos karena beda shift dan tidak ada catatan jam kembali (A)",
@@ -75,7 +87,7 @@
     },
     {
       "problem": "Admin menjawab chat berulang soal stok, harga, dan syarat",
-      "feature": "Agen AI membalas chat WA dengan data stok dan harga dari web app",
+      "feature": "Agen AI membalas chat WA dengan data stok dan harga dari web app, sisanya dioper ke admin",
       "solution": "agent",
       "type": "capacity",
       "before": 1.64,
@@ -84,17 +96,7 @@
       "phase": 3,
       "calc": "900 chat jam kerja/bln (A) × 3 menit = 45 jam × Rp36,43 rb/jam (A/S)",
       "limit": "50%; nego harga sewa korporat, komplain, dan kasus kerusakan tetap dioper ke admin"
-    },
-    {
-      "problem": "Pesanan hilang dari chat malam saat unit tersedia",
-      "feature": "Agen AI menjawab 24 jam dan menahan unit 30 menit sampai DP masuk",
-      "solution": "agent",
-      "type": "revenue",
-      "before": 1.50,
-      "rate": 0.5,
-      "phase": 3,
-      "calc": "200 chat malam dan libur/bln (A); 9 calon penyewa pindah ke rental lain sebelum dibalas pagi, saat unit yang diminta sedang menganggur (A); halaman booking fase 1 sudah menangkap sepertiganya (yang mau membuka tautan), sisa 6 × Rp250 rb rata-rata transaksi; sewa laptop nyaris tanpa biaya variabel, jadi dihitung harga penuh (A)",
-      "limit": "50%; sebagian calon penyewa hanya membandingkan harga dan tetap ingin bicara dengan manusia"
     }
-  ]
+  ],
+  "growth": 2
 }

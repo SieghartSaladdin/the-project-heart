@@ -26,17 +26,18 @@ One slide per section of the case study. Merge slides for a small project; never
 | No | Slide | What it shows |
 |---:|---|---|
 | 1 | Title | Business name, what the project does, and the label "fictional case study" with city and size |
-| 2 | Impact | One big number (usually staff hours) and two or three supporting numbers: money saved, running cost, net |
-| 3 | The business | The fact table and the "a day at the business" sentences |
-| 4 | The problems | Monthly loss per problem as bars drawn to scale, title phrased as the question the bars answer |
-| 5 | What is not built | `Cukup Excel/SOP` and `Di luar ranah aplikasi`, side by side |
-| 6 | Solution decision | Per problem: web app or agentic AI, and why not the other |
-| 7 | Web app versus agent | The two nets side by side; say plainly if the agent does not cover its running cost |
-| 8 | Build order | Phase, what is built, money saved, staff hours, status |
-| 9 | Use case | Actors and what each does in the system, later-phase use cases marked |
-| 10 | What gets built | Architecture diagram and the core data tables |
-| 11 | Assumptions | The sensitive assumptions and what happens if each changes |
-| 12 | Sources | Every sourced figure with publisher, date, and URL |
+| 2 | Impact | One big number (usually staff hours) and two or three supporting numbers: money saved, running cost, net, and the people not hired at the growth factor |
+| 3 | The business | The fact table and the records table |
+| 4 | Problems by area | Before and after table: area, today, what breaks as it grows, after |
+| 5 | Cost per problem | Monthly cost per problem as bars drawn to scale, title phrased as the question the bars answer |
+| 6 | What is not built | `Cukup Excel/SOP` and `Di luar ranah aplikasi`, side by side |
+| 7 | Solution decision | Per problem: web app or agentic AI, and why not the other |
+| 8 | Web app versus agent | The two nets side by side; say plainly if the agent does not cover its running cost |
+| 9 | Build order | Phase, what is built, money saved, staff hours, status |
+| 10 | Use case | Actors and what each does in the system, later-phase use cases marked |
+| 11 | What gets built | Architecture diagram and the core data tables |
+| 12 | Assumptions | The sensitive assumptions and what happens if each changes |
+| 13 | Sources | Every sourced figure with publisher, date, and URL |
 
 ## Visual rules
 
@@ -65,6 +66,7 @@ One slide per section of the case study. Merge slides for a small project; never
 - Reply language: the user's. Slide titles 8 words or fewer, body text at most two lines per item.
 - No em dashes. No buzzwords (seamless, revolutionary, powerful, cutting-edge, next generation, AI-powered). No "Key takeaways" or "Final thoughts" titles, no colon-reveal titles, no exclamation marks, no rule-of-three padding.
 - Sentence case for titles and list items. Name the actor in each sentence ("admin menyalin chat", not "chat disalin").
+- No stories or scenes: no hypothetical customers, no "a day at" text. State facts.
 - Say the uncomfortable result plainly, for example "Agen AI belum menutup biaya jalannya sendiri".
 
 ## Check before delivering

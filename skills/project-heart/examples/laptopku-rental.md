@@ -1,20 +1,21 @@
-# LaptopKu Rental: booking, denda, dan chat WhatsApp yang berjalan sendiri
+# LaptopKu Rental: booking, denda, dan chat WhatsApp yang tidak lagi disalin manual
 
-> Web app dan agen AI untuk rental laptop yang membebaskan **93 jam kerja admin per bulan**, menagih denda telat yang selama ini terlewat, dan membalas chat malam saat admin sudah pulang.
+> Web app untuk rental laptop yang membebaskan **70 jam kerja admin per bulan** dan menagih denda telat yang selama ini terlewat. Agen AI untuk chat WhatsApp ikut dihitung, tapi belum menutup biaya jalannya di volume sekarang.
 >
-> Studi kasus fiktif (Jakarta, 1 toko, 120 laptop). Upah, tarif WhatsApp, pajak, dan harga software diambil dari data publik; frekuensi masalah adalah asumsi. Tag: `(A)` asumsi, `(S)` bersumber, `(A/S)` gabungan.
+> Studi kasus fiktif (Jakarta, 1 toko, 120 laptop). Upah, aturan WhatsApp, pajak, dan harga software diambil dari data publik; volume dan frekuensi masalah adalah asumsi. Tag: `(A)` asumsi, `(S)` bersumber, `(A/S)` gabungan.
 
 ## Dampak sekilas
 
-| Jam admin terbebas | Uang diselamatkan | Biaya jalan | Hemat bersih (uang) |
-|---:|---:|---:|---:|
-| **93 jam/bulan** | **+Rp3,26 jt/bulan** | Rp1,58 jt/bulan | **+Rp1,68 jt/bulan** |
+| | Jam staf terbebas | Uang diselamatkan | Biaya jalan | Hemat bersih (uang) |
+|---|---:|---:|---:|---:|
+| Sekarang | **93 jam/bulan** | **+Rp2,51 jt/bulan** | Rp1,30 jt/bulan | **+Rp1,21 jt/bulan** |
+| Di 2x skala | 186 jam/bulan (1,1 orang) | +Rp5,02 jt/bulan | Rp2,67 jt/bulan | +Rp2,35 jt/bulan |
 
-| Fase | Yang dibangun | Hemat uang/bulan | Status |
-|---:|---|---:|---|
-| 1 | Booking per nomor seri, serah terima, rekap otomatis | +Rp0,59 jt | Bangun sekarang |
-| 2 | Denda otomatis dan pengingat WhatsApp | +Rp1,51 jt | Bangun setelah fase 1 |
-| 3 | Agen AI penjawab chat WhatsApp | −Rp0,42 jt | Tunda: ukur chat malam dulu |
+| Fase | Yang dibangun | Hemat uang/bulan | Jam staf terbebas | Status |
+|---:|---|---:|---:|---|
+| 1 | Booking per nomor seri, serah terima, rekap otomatis | +Rp0,59 jt | 70 jam | Bangun sekarang |
+| 2 | Denda otomatis dan pengingat WhatsApp | +Rp1,51 jt | 0 | Bangun setelah fase 1 |
+| 3 | Agen AI penjawab chat WhatsApp | −Rp0,89 jt | 22 jam | Tunda: belum layak di volume ini |
 
 ## 1. Bisnisnya
 
@@ -28,34 +29,33 @@
 | Utilisasi | 1.800 dari 3.600 unit-hari tersewa (50%): harian 300 × 2 hari + bulanan 40 × 30 hari (A) |
 | Alat sekarang | Chat WhatsApp, satu Google Sheet bersama, cek transfer bank manual |
 
-Jam 21.00 seorang mahasiswa bertanya lewat WhatsApp apakah laptop spek tinggi kosong untuk besok. Admin sudah pulang, jadi pesannya baru dibaca jam 08.00, dan saat itu mahasiswa tersebut sudah menyewa di tempat lain. Paginya tiga admin menyalin chat semalam ke Sheet sambil terus membalas chat baru. Saat laptop kembali telat, admin shift sore tidak tahu jam berapa unit itu seharusnya kembali, jadi dendanya sering tidak ditagih.
+| Area | Catatan | Disimpan di | Sekarang | Tambah/bulan |
+|---|---|---|---:|---:|
+| Stok dan jadwal | Unit per nomor seri, spek, status | Google Sheet, diedit 3 admin | 120 | 2 |
+| Pesanan dan pembayaran | Booking dan DP | Chat WhatsApp, disalin ke Sheet | (A) | 300 |
+| Pesanan dan pembayaran | Bukti transfer | Chat WhatsApp | (A) | 300 |
+| Pengembalian dan denda | Jam kembali dan denda | Tidak dicatat; denda dihitung rumus Sheet | (A) | 300, 60 di antaranya telat |
+| Data penyewa | Foto KTP | Galeri HP admin | (A) | 300 |
+| Kondisi unit | Foto serah terima | Galeri HP admin | (A) | 300 |
+| Pertanyaan pelanggan | Chat soal stok, harga, syarat | Chat WhatsApp | (A) | 900 |
 
 ## 2. Masalahnya
 
-```mermaid
-flowchart LR
-    subgraph Now["Sekarang: WA + Google Sheet"]
-        N1["Chat masuk: malam tak dibalas"] --> N2["Salin ke Sheet: jadwal bentrok"]
-        N2 --> N3["Laptop kembali telat: denda terlewat"]
-        N3 --> N4["Rekap: cocokkan transfer manual"]
-    end
-    subgraph New["Sesudah: web app + agen AI"]
-        T1["Agen AI balas 24 jam"] --> T2["Kalender kunci nomor seri"]
-        T2 --> T3["Denda dihitung dari jam kembali"]
-        T3 --> T4["Rekap kas otomatis"]
-    end
-    Now ==> New
-```
+| Area | Sekarang (manual) | Yang kacau saat tumbuh | Sesudah |
+|---|---|---|---|
+| Stok dan jadwal | 120 unit di satu Google Sheet yang diedit 3 admin | Tidak ada kunci: unit spek tinggi dijanjikan dua kali saat musim ramai | Web app: kalender per nomor seri yang menolak jadwal bentrok |
+| Pesanan dan pembayaran | 300 booking per bulan masuk lewat chat, disalin ke Sheet, bukti transfer dicocokkan ke mutasi | Kerja manual per catatan: jam salin dan cocok transfer naik sejalan jumlah booking | Web app: form booking langsung mengisi jadwal dan rekap kas |
+| Pengembalian dan denda | Jam kembali tidak dicatat; denda dihitung rumus Sheet | Dua sumber data: shift berikutnya tidak tahu unit mana yang telat | Web app: jam kembali tercatat, denda dihitung otomatis, pengingat H-1 |
+| Pertanyaan pelanggan | 900 chat per bulan soal stok, harga, dan syarat, dijawab admin dengan membuka Sheet | Kerja manual per chat | Agen AI: menjawab dari data stok web app, sisanya dioper ke admin |
 
-| No | Masalah | Di mana macetnya | Rugi/bulan |
+| No | Masalah | Area | Rugi/bulan |
 |---:|---|---|---:|
-| 1 | Salin booking dari chat WA ke Sheet dan cocokkan transfer | 3 admin menyalin chat dan mencocokkan mutasi bank setiap hari | Rp4,26 jt (waktu staf) |
-| 2 | Denda telat tidak tertagih | Jam kembali tidak tercatat, shift berikutnya tidak tahu unit telat | Rp2,70 jt |
-| 3 | Admin menjawab chat berulang soal stok, harga, dan syarat | 900 chat per bulan dengan pertanyaan yang sama | Rp1,64 jt (waktu staf) |
-| 4 | Pesanan hilang dari chat malam saat unit tersedia | Tidak ada yang membalas setelah jam kerja | Rp1,50 jt |
-| 5 | Double booking unit spek tinggi saat stok penuh | Dua admin menjanjikan unit yang sama di musim skripsi dan event | Rp1,05 jt |
+| 1 | Salin booking dari chat WA ke Sheet dan cocokkan transfer | Pesanan dan pembayaran | Rp4,26 jt (waktu staf) |
+| 2 | Denda telat tidak tertagih | Pengembalian dan denda | Rp2,70 jt |
+| 3 | Admin menjawab chat berulang soal stok, harga, dan syarat | Pertanyaan pelanggan | Rp1,64 jt (waktu staf) |
+| 4 | Double booking unit spek tinggi saat stok penuh | Stok dan jadwal | Rp1,05 jt |
 
-> **Cukup Excel/SOP (tidak dibangun):** Kondisi unit saat serah terima (Google Form dengan 3 foto wajib dan checklist), jadwal servis (`=TODAY()-TglMasuk` + warna merah lewat 7 hari), dan deposit KTP atau uang jaminan (SOP). Rumus denda di Sheet juga sudah menagih 70% denda telat, jadi hanya 30% sisanya yang dihitung di masalah 2.
+> **Cukup Excel/SOP (tidak dibangun):** Foto KTP dan foto serah terima lewat Google Form dengan unggahan wajib ke Drive, bukan galeri HP. Jadwal servis dengan rumus `=TODAY()-TglMasuk` dan warna merah lewat 7 hari. Deposit KTP atau uang jaminan sebagai aturan toko. Tagihan bulanan 8 kantor dari template Sheet. Rumus denda di Sheet sudah menagih 70% denda telat, jadi hanya 30% sisanya yang dihitung di masalah 2.
 
 > **Di luar ranah aplikasi:** Laptop dibawa kabur penyewa (ditangani deposit dan asuransi), permintaan yang sepi di luar musim skripsi dan event, dan harga sewa pesaing.
 
@@ -65,8 +65,7 @@ flowchart LR
 |---|---|---|
 | Salin booking dari chat WA ke Sheet dan cocokkan transfer | Web app | Form booking yang langsung mengisi jadwal menghapus langkah salin; agen AI tidak perlu karena datanya sudah terstruktur |
 | Denda telat tidak tertagih | Web app | Butuh jam kembali yang tercatat dan dihitung otomatis lintas shift; rumus Sheet sudah menagih 70%, sisanya bocor saat pergantian shift |
-| Admin menjawab chat berulang soal stok, harga, dan syarat | Agen AI | Pertanyaannya bebas dalam bahasa sehari-hari; jawabannya butuh stok live dari web app |
-| Pesanan hilang dari chat malam saat unit tersedia | Agen AI | Chat datang saat admin pulang; web app saja tetap butuh orang untuk membalas |
+| Admin menjawab chat berulang soal stok, harga, dan syarat | Agen AI | Pertanyaannya bebas dalam bahasa sehari-hari dan jawabannya butuh stok live dari web app. Di 900 chat per bulan, biaya WhatsApp API dan LLM masih lebih besar dari jam admin yang dihemat |
 | Double booking unit spek tinggi saat stok penuh | Web app | 3 admin di 2 shift mengubah jadwal yang sama; Sheet tidak bisa menolak jadwal yang bentrok |
 
 > **Software siap pakai:** [Booqable](https://www.capterra.com/p/138689/Booqable/pricing/) paket Grow USD 69/bulan (Capterra, 2026), sekitar Rp1,14 jt/bulan pada kurs Rp16.500 (A/S), sudah punya kalender ketersediaan untuk rental. Celahnya: antarmuka dan tagihan dalam USD, pembayaran transfer bank lokal dan balasan WhatsApp tidak bawaan (perlu dicek), dan langganannya 2,8 kali biaya jalan web app ini (Rp0,41 jt/bulan). Untuk pemilik yang tidak punya developer, Booqable tetap pilihan yang masuk akal untuk fase 1.
@@ -77,7 +76,7 @@ flowchart LR
 |---:|---|---|
 | 1 | MVP: booking per nomor seri, serah terima, rekap otomatis | 100% booking lewat sistem; double booking 0 kasus di musim ramai |
 | 2 | Denda otomatis dan pengingat WhatsApp | Minimal 85% denda telat tertagih |
-| 3 | Agen AI penjawab chat WhatsApp | Minimal 50% chat selesai tanpa admin; dibangun hanya kalau jam admin yang terbebas punya tugas baru dan log chat 1 bulan menunjukkan minimal 6 penyewa hilang di malam hari |
+| 3 | Agen AI penjawab chat WhatsApp | Tunda. Dibangun kalau rata-rata waktu per chat ternyata 5 menit atau lebih (diukur dari log chat 1 bulan), atau kalau tarif pesan WhatsApp turun |
 
 **Use case**
 
@@ -161,7 +160,6 @@ flowchart LR
 | Denda telat tidak tertagih | 60 kasus telat/bln (A) × 1,5 hari × Rp100 rb = Rp9,00 jt; rumus denda di Sheet + SOP tagih saat kembali sudah menagih 70% (Stage 0), sisa 30% lolos karena beda shift dan tidak ada catatan jam kembali (A) | 60%; sebagian penyewa tetap menawar denda dan pemilik memilih memberi keringanan ke pelanggan tetap |
 | Double booking unit spek tinggi saat stok penuh | 3 kasus/bln (A) × Rp350 rb sewa unit pengganti dari rekanan + kurir (A); hanya unit spek tinggi saat musim skripsi dan event, karena di luar itu admin bisa memberi unit lain dari 50% stok yang menganggur | 85%; penyewa sebelumnya yang telat kembali tetap bisa menggeser jadwal |
 | Admin menjawab chat berulang soal stok, harga, dan syarat | 900 chat jam kerja/bln (A) × 3 menit = 45 jam × Rp36,43 rb/jam (A/S) | 50%; nego harga sewa korporat, komplain, dan kasus kerusakan tetap dioper ke admin |
-| Pesanan hilang dari chat malam saat unit tersedia | 200 chat malam dan libur/bln (A); 9 calon penyewa pindah ke rental lain sebelum dibalas pagi, saat unit yang diminta sedang menganggur (A); halaman booking fase 1 sudah menangkap sepertiganya (yang mau membuka tautan), sisa 6 × Rp250 rb rata-rata transaksi; sewa laptop nyaris tanpa biaya variabel, jadi dihitung harga penuh (A) | 50%; sebagian calon penyewa hanya membandingkan harga dan tetap ingin bicara dengan manusia |
 
 ### Ringkasan per masalah
 
@@ -170,8 +168,7 @@ flowchart LR
 | Salin booking dari chat WA ke Sheet dan cocokkan transfer | Form booking yang langsung mengisi jadwal, stok, dan rekap kas | Web app | 1 | Waktu staf | −Rp4,26 jt | −Rp1,70 jt | (+Rp2,56 jt) | ██████░░░░ 60% |
 | Denda telat tidak tertagih | Denda dihitung otomatis dari jam kembali, pengingat H-1, dan tagihan terbuka per penyewa | Web app | 2 | Pendapatan naik | −Rp2,70 jt | −Rp1,08 jt | +Rp1,62 jt | ██████░░░░ 60% |
 | Double booking unit spek tinggi saat stok penuh | Kalender per nomor seri yang menolak jadwal bentrok | Web app | 1 | Biaya turun | −Rp1,05 jt | −Rp0,16 jt | +Rp0,89 jt | █████████░ 85% |
-| Admin menjawab chat berulang soal stok, harga, dan syarat | Agen AI membalas chat WA dengan data stok dan harga dari web app | Agen AI | 3 | Waktu staf | −Rp1,64 jt | −Rp0,82 jt | (+Rp0,82 jt) | █████░░░░░ 50% |
-| Pesanan hilang dari chat malam saat unit tersedia | Agen AI menjawab 24 jam dan menahan unit 30 menit sampai DP masuk | Agen AI | 3 | Pendapatan naik | −Rp1,50 jt | −Rp0,75 jt | +Rp0,75 jt | █████░░░░░ 50% |
+| Admin menjawab chat berulang soal stok, harga, dan syarat | Agen AI membalas chat WA dengan data stok dan harga dari web app, sisanya dioper ke admin | Agen AI | 3 | Waktu staf | −Rp1,64 jt | −Rp0,82 jt | (+Rp0,82 jt) | █████░░░░░ 50% |
 
 Angka dalam kurung adalah waktu staf yang terbebas, dihitung setara gaji. Angka itu baru jadi uang kalau bisnis tidak perlu menambah orang, bisa mengurangi shift, atau memakai jamnya untuk pekerjaan yang menghasilkan.
 
@@ -183,30 +180,44 @@ Hanya infrastruktur dan layanan pihak ketiga. Biaya bangun dan perawatan tidak d
 |---|---|---:|---|---:|
 | Server, database, domain, dan backup | Web app | 1 | VPS 2 GB + PostgreSQL + domain + backup harian (A) | Rp0,30 jt |
 | WhatsApp API: template pengingat | Web app | 2 | 300 pesan utility/bln (A) × USD 0,02 (A, cek rate card Meta) × Rp16.500 (A) × 1,11 ([PPN PMSE efektif 11%](https://pajak.go.id/id/tentang-pajak/digital), S) = Rp0,11 jt (A/S) | Rp0,11 jt |
-| WhatsApp API: balasan agen | Agen AI | 3 | 1.100 chat × 3 balasan = 3.300 pesan layanan/bln (A) − 1.000 gratis ([Meta, berlaku 1 Okt 2026](https://developers.facebook.com/docs/whatsapp/pricing), S) = 2.300 × USD 0,02 (A) × Rp16.500 (A) × 1,11 (S) = Rp0,84 jt (A/S) | Rp0,84 jt |
-| API LLM agen | Agen AI | 3 | 1.100 chat/bln (A) × Rp300/chat (A) | Rp0,33 jt |
-| **Total** | | | | **Rp1,58 jt** |
+| WhatsApp API: balasan agen | Agen AI | 3 | 900 chat × 3 balasan = 2.700 pesan layanan/bln (A) − 1.000 gratis ([Meta, berlaku 1 Okt 2026](https://developers.facebook.com/docs/whatsapp/pricing), S) = 1.700 × USD 0,02 (A) × Rp16.500 (A) × 1,11 (S) = Rp0,62 jt (A/S); di 2x skala 4.400 × tarif yang sama = Rp1,61 jt | Rp0,62 jt |
+| API LLM agen | Agen AI | 3 | 900 chat/bln (A) × Rp300/chat (A) | Rp0,27 jt |
+| **Total** | | | | **Rp1,30 jt** |
 
 ### Total per bulan
 
 | | Rp/bulan |
 |---|---:|
-| Kerugian sebelum | −Rp11,15 jt |
-| Kerugian sesudah | −Rp4,51 jt |
-| Uang yang diselamatkan (biaya turun + pendapatan naik) | +Rp3,26 jt |
+| Kerugian sebelum | −Rp9,65 jt |
+| Kerugian sesudah | −Rp3,76 jt |
+| Uang yang diselamatkan (biaya turun + pendapatan naik) | +Rp2,51 jt |
 | Waktu staf terbebas, setara gaji (93 jam/bulan) | (+Rp3,38 jt) |
-| Biaya jalan | −Rp1,58 jt |
-| **Hemat bersih (uang saja)** | **+Rp1,68 jt** |
-| **Hemat bersih (uang + waktu staf)** | **+Rp5,06 jt** |
+| Biaya jalan | −Rp1,30 jt |
+| **Hemat bersih (uang saja)** | **+Rp1,21 jt** |
+| **Hemat bersih (uang + waktu staf)** | **+Rp4,59 jt** |
 
 ### Perbandingan web app dan agen AI
 
 | Solusi | Jumlah masalah | Uang diselamatkan | Waktu staf | Biaya jalan | Bersih (uang) | Bersih (uang + waktu staf) |
 |---|---:|---:|---:|---:|---:|---:|
 | Web app | 3 | +Rp2,51 jt | (+Rp2,56 jt) | −Rp0,41 jt | +Rp2,10 jt | +Rp4,66 jt |
-| Agen AI | 2 | +Rp0,75 jt | (+Rp0,82 jt) | −Rp1,17 jt | −Rp0,42 jt | +Rp0,40 jt |
+| Agen AI | 1 | 0 | (+Rp0,82 jt) | −Rp0,89 jt | −Rp0,89 jt | −Rp0,07 jt |
 
-Agen AI hanya untung kalau waktu staf dihitung (−Rp0,42 jt/bulan dari uang saja), jadi manfaatnya bergantung pada apakah jam yang terbebas benar-benar dipakai.
+Agen AI belum menutup biaya jalannya sendiri (−Rp0,07 jt/bulan bahkan setelah waktu staf dihitung), jadi bagian ini perlu volume lebih besar atau dibuang dari cakupan.
+
+### Saat bisnis 2 kali lebih besar
+
+| | Sekarang | Di 2x skala |
+|---|---:|---:|
+| Jam staf terbebas per bulan | 93 | 186 |
+| Setara orang (173 jam/bulan) | 0,5 | 1,1 |
+| Uang diselamatkan | +Rp2,51 jt | +Rp5,02 jt |
+| Waktu staf, setara gaji | (+Rp3,38 jt) | (+Rp6,76 jt) |
+| Biaya jalan | −Rp1,30 jt | −Rp2,67 jt |
+| **Hemat bersih (uang saja)** | **+Rp1,21 jt** | **+Rp2,35 jt** |
+| **Hemat bersih (uang + waktu staf)** | **+Rp4,59 jt** | **+Rp9,11 jt** |
+
+Di 2x skala, pekerjaan yang diambil alih aplikasi setara 1,1 orang (Rp6,76 jt/bulan). Tanpa aplikasi, bisnis perlu merekrut sebanyak itu; dengan aplikasi, rekrutmen itu tidak perlu, dan di titik itu waktu staf benar-benar jadi uang.
 
 ### Hasil per fase (kumulatif)
 
@@ -214,19 +225,21 @@ Agen AI hanya untung kalau waktu staf dihitung (−Rp0,42 jt/bulan dari uang saj
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 1. MVP: booking per nomor seri, serah terima, rekap otomatis | +Rp0,89 jt | (+Rp2,56 jt) | −Rp0,30 jt | +Rp0,59 jt | +Rp3,15 jt | +Rp0,59 jt | +Rp3,15 jt |
 | 2. Denda otomatis dan pengingat WhatsApp | +Rp2,51 jt | (+Rp2,56 jt) | −Rp0,41 jt | +Rp2,10 jt | +Rp4,66 jt | +Rp1,51 jt | +Rp1,51 jt |
-| 3. Agen AI penjawab chat WhatsApp | +Rp3,26 jt | (+Rp3,38 jt) | −Rp1,58 jt | +Rp1,68 jt | +Rp5,06 jt | −Rp0,42 jt | +Rp0,40 jt |
+| 3. Agen AI penjawab chat WhatsApp | +Rp2,51 jt | (+Rp3,38 jt) | −Rp1,30 jt | +Rp1,21 jt | +Rp4,59 jt | −Rp0,89 jt | −Rp0,07 jt |
 
-Dengan cakupan penuh, bisnis menghemat +Rp1,68 jt/bulan dalam bentuk uang (sekitar Rp20,16 jt/tahun) setelah biaya jalan, ditambah waktu staf setara Rp3,38 jt/bulan.
+Fase 3 menambah −Rp0,07 jt/bulan (uang + waktu staf), jadi fase ini sebaiknya ditunda sampai volumenya naik.
+
+Dengan cakupan penuh, bisnis menghemat +Rp1,21 jt/bulan dalam bentuk uang (sekitar Rp14,52 jt/tahun) setelah biaya jalan, ditambah waktu staf setara Rp3,38 jt/bulan.
 
 ### Asumsi kunci sensitif
 
 | Parameter | Nilai dipakai | Kalau berubah |
 |---|---|---|
-| Waktu salin chat dan cocok transfer | 1,5 jam/admin/hari (117 jam/bulan) | Kalau separuhnya, jam terbebas fase 1 turun dari 70 ke 35 jam/bulan (setara Rp1,28 jt) |
+| Waktu salin chat dan cocok transfer | 1,5 jam per admin per hari (117 jam/bulan) | Kalau separuhnya, jam terbebas fase 1 turun dari 70 ke 35 jam/bulan (setara Rp1,28 jt) |
 | Denda telat yang masih lolos setelah rumus Sheet | 30% dari Rp9,00 jt | Kalau hanya 15%, uang dari denda turun dari +Rp1,62 jt ke +Rp0,81 jt/bulan |
-| Tarif pesan WhatsApp Indonesia | USD 0,02/pesan (A, belum dicek di rate card Meta) | Kalau USD 0,04, biaya balasan agen jadi Rp1,69 jt dan agen AI rugi −Rp0,45 jt/bulan bahkan dengan waktu staf |
-| Balasan agen per chat | 3 pesan | Kalau 5 pesan, biaya WhatsApp agen jadi Rp1,65 jt dan agen AI rugi −Rp0,41 jt/bulan |
-| Pesanan malam yang hilang saat unit kosong | 6 per bulan | Kalau 12, uang dari agen naik ke +Rp1,50 jt dan agen AI untung +Rp0,33 jt/bulan dari uang saja |
+| Waktu admin per chat | 3 menit | Kalau 5 menit, agen AI membebaskan 37 jam dan untung +Rp0,48 jt/bulan setelah waktu staf dihitung |
+| Tarif pesan WhatsApp Indonesia | USD 0,02 per pesan (A, belum dicek di rate card Meta) | Kalau USD 0,04, biaya balasan agen jadi Rp1,25 jt dan agen AI rugi −Rp0,70 jt/bulan bahkan dengan waktu staf |
+| Faktor pertumbuhan | 2x | Di 2x skala agen AI tetap rugi −Rp0,51 jt/bulan dengan waktu staf, karena biaya pesan ikut naik setelah 1.000 pesan gratis habis |
 
 ## 6. Sumber data
 

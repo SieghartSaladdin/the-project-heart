@@ -8,13 +8,13 @@ It runs on Claude Code and Antigravity with the same skill. The skill files are 
 
 ## What it does
 
-You name a business type and a city. Either you fill in the details, or the skill predicts a realistic business from a few focused web searches. The starting point can be paper, Excel, and WhatsApp, or a web app the business already has.
+You name a business type and a city. Either you fill in the details, or the skill predicts a realistic business from a few focused web searches. The starting point can be paper, Excel, and WhatsApp, or a web app the business already has. Even in prediction mode it first asks what research cannot answer: whether you want to show a web app, an AI agent, or both, and which stack you use. One word ("terserah") picks the defaults.
 
 The skill then writes one Markdown file, `docs/CASE-STUDY.md` by default:
 
 - **Opening and impact.** One sentence on what the project does, then staff hours freed, money recovered, running cost, and net saving per month.
-1. **The business.** One fact table plus a few sentences of a day at the business.
-2. **The problems.** A workflow diagram, the problems that survive the Stage-0 filter with their monthly cost, and what a spreadsheet or SOP already fixes.
+1. **The business.** A fact table and a records table: what the business records in each operational area, where, and how fast it grows.
+2. **The problems.** A before and after table by operational area (stock, orders, billing, documents, and so on), the problems that survive the app relevance test and the Stage-0 filter with their monthly cost, and what a spreadsheet or SOP already fixes.
 3. **Solution decision.** Per problem: web app or agentic AI, and why not the other options. Plus an honest comparison with ready-made software for that niche.
 4. **What gets built.** Build order, MVP features, the main user flow, core data tables, and a small architecture diagram.
 5. **Savings simulation.** Verbatim output from `scripts/simulate.py`, including a web app versus AI agent comparison.
@@ -26,6 +26,7 @@ Rules the skill keeps:
 
 - **No build cost, no maintenance fee, no payback.** You build it. Only running cost counts: server, database, LLM API, WhatsApp API, payment fees.
 - **Staff time is shown next to money, never mixed in.** Hours freed are valued at wage cost, with a plain note on when they actually become money.
+- **Problems come from records, not stories.** The skill looks at what the business records, where, and what breaks when it grows twice as big. Sales speed, negotiation, and discounts are not app problems. No "a day at the business" narratives.
 - **Problems must be real.** Anything a disciplined Google Sheet, Form, or SOP fixes is not built. A held or double-booked slot only counts when it displaced other demand. The same SOP cannot both fix a problem and leave it counted.
 - **An agent has to earn its running cost.** The simulation shows the agent's net separately, so a recruiter can see you did not add AI just because it is AI.
 - **Every number is traceable.** Each input is tagged as an assumption, a sourced figure, or both, and the totals come from the script.
@@ -36,8 +37,8 @@ Rules the skill keeps:
 skills/project-heart/
 ├── SKILL.md                       the workflow and rules
 ├── references/
-│   ├── business-profile.md        stage 1: fact table and a day at the business
-│   ├── workflow-problems.md       stage 2: walking the workflow, Stage-0 filter, logic checks
+│   ├── business-profile.md        stage 1: fact table and records table
+│   ├── workflow-problems.md       stage 2: operational areas, growth test, relevance test, Stage-0 filter
 │   ├── solutions.md               stages 3 and 4: web app vs agentic AI, what gets built
 │   ├── simulation.md              stage 5: what is counted and how
 │   ├── research.md                which inputs to look up and how to cite them
@@ -48,13 +49,13 @@ skills/project-heart/
 └── examples/
     ├── laptopku-rental.md         a finished case study for a fictional laptop rental
     ├── laptopku-rental.json       its input for simulate.py
-    ├── laptopku-rental.pptx       the same case study as a 12-slide deck
+    ├── laptopku-rental.pptx       the same case study as a 13-slide deck
     └── laptopku-rental.pdf        the deck exported to PDF
 ```
 
 ## Example
 
-For a fictional 120-laptop rental in Jakarta that runs on WhatsApp and a shared Google Sheet, the skill leaves handover photos, service reminders, and deposits to a Google Form and an SOP. It builds a web app for booking by serial number, automatic late fees, and an automatic daily recap, which saves **+Rp2,10 jt a month** in money plus 70 admin hours. An AI agent that answers WhatsApp chats frees another 22 hours, but its WhatsApp and LLM fees exceed the orders it saves, so the case study says plainly that it only makes sense if those hours get used. See [`examples/laptopku-rental.md`](skills/project-heart/examples/laptopku-rental.md).
+For a fictional 120-laptop rental in Jakarta that runs on WhatsApp and a shared Google Sheet, the skill leaves handover photos, service reminders, and deposits to a Google Form and an SOP. It builds a web app for booking by serial number, automatic late fees, and an automatic daily recap, which saves **+Rp2,10 jt a month** in money plus 70 admin hours; at twice the size, the work the app takes over equals 1,1 admins the business does not have to hire. An AI agent that answers WhatsApp chats frees another 22 hours, but its WhatsApp and LLM fees cost more than those hours are worth, so the case study says plainly that it should wait. See [`examples/laptopku-rental.md`](skills/project-heart/examples/laptopku-rental.md).
 
 Run the calculator yourself:
 
