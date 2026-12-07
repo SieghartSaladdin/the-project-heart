@@ -13,7 +13,7 @@ Reply in the user's language. Write the output file in the language the user use
 
 - Be brief. Use tables for numbers and short sentences for the rest. No roleplay narration or stage directions unless the user asks for a dialogue.
 - Show where every loss figure comes from: quantity × rate × frequency ÷ period. A number without a calculation is not finished.
-- Tag every input number: (A) for an assumption, (S) for a sourced figure with a link next to it, (S: pemilik) for a figure the owner gave (no link needed), (A/S) for a figure built from both (a sourced price at an assumed exchange rate). Statutory figures such as minimum wage or tax rates are (S), need a link, and must be the ones in force for the period simulated, with the year stated. A sourced price that may be out of date is (A/S) with its date. Never present an assumption as fact.
+- Tag every input number: (A) for an assumption, (S) for a sourced figure with a link next to it, (S: pemilik) for a figure the owner gave (no link needed), (A/S) for a figure built from both (a sourced price at an assumed exchange rate). Statutory figures such as minimum wage or tax rates are (S), need a link, and must be the ones in force for the period simulated (the next twelve months from today unless the user says otherwise; when next year's figure is not published yet, use this year's and say so), with the year stated. A sourced price that may be out of date is (A/S) with its date. Never present an assumption as fact.
 - Count lost sales of goods at their margin (price minus product cost and platform fees), not at the selling price. For rentals and services with little variable cost, the price is close enough. Goods already delivered but never billed count at full price, since their cost is already spent. Say which one you used.
 - Every feature names the problem it solves, how it works in one sentence, and its effect: lower cost, higher revenue, or freed staff time. A feature that serves two problems appears in both rows.
 - Keep money and staff time apart even when one cause produces both (slow chat replies lose bookings and also eat admin hours): one problem section, two script items.
@@ -60,8 +60,10 @@ Build the business from research, not from imagination. Every figure in the foun
 - Search before writing. Look up, for the business type and city: typical prices, daily or monthly volume, staff count and wages, opening hours, typical costs, and the problems owners in that industry report (news, industry reports, owner interviews, forums).
 - Use the middle of the ranges you find, unless the chosen scale points elsewhere (a small venue sits below the middle price); say the range and which value you used.
 - Tag each figure (S) with a link, or (A/S) when you calculated it from sourced figures. Use (A) only when nothing could be found. Loss rates often have no public source; choose conservative ones.
+- For volumes, which rarely have a public figure, look for proxies before assuming: competitors' unit counts or listings, review counts on maps or marketplaces, opening hours × typical occupancy. A proxy-based figure is (A/S).
 - Pick a scale that is common for that business in that city (a small or mid-sized operator), and say why in one line.
 - Open with one line saying the business is predicted from public data, and how many input figures are (S), (A/S), and (A). Count each input figure once, in the founder story and the loss calculations; improvement rates are estimates by nature, need a reason rather than a tag, and are not counted.
+- Do not ask the user anything after they choose prediction, and do not end with questions. Fill every gap yourself, including the build cost, and close with "Asumsi yang dipakai": each main (A) figure as a question with your concrete answer and its basis.
 
 ### Stages
 
@@ -81,7 +83,7 @@ Write one Markdown file, `STUDI-KASUS.md` (or a name the user prefers), using `r
 1. Founder story: the business, how it earns, the team.
 2. Current workflow and its problems: how the business works today, the steps of the work, and the main problems ranked by monthly loss.
 3. Problems solved: how the business will work after the change, why not a cheaper option, and for each problem the solution and its effect, with phases and three-month targets.
-4. Simulation: before, after, and gain per problem, then the script's tables (summary, operating cost, totals, scenarios, and results per phase when there are phases), then the questions for the owner.
+4. Simulation: before, after, and gain per problem, then the script's tables (summary, operating cost, totals, scenarios, and results per phase when there are phases), then the assumptions: answered by you when the business is predicted or fictional, or as questions for the owner when it is a real business the user filled in.
 
 If the user asks for only one part, write only that part. `examples/laptopku-rental.md` is a finished example.
 
@@ -89,10 +91,9 @@ Before handing over, check:
 
 - The four parts are in order, and the simulation is last.
 - Every loss row has a calculation, and every input is tagged (A), (S), (S: pemilik), or (A/S), with links for (S).
-- Every (A) figure is listed once in the closing section: the three to five that move the result most as questions, the rest in a short table of assumptions.
+- Every (A) figure is listed once in the closing section. Predicted or fictional business: "Asumsi yang dipakai", every row answered, no open questions. Real business the user filled in: the three to five that move the result most as questions for the owner, the rest in a short table.
 - In prediction mode, the opening line counts the (S), (A/S), and (A) input figures.
 - The problem list in part 2 has the same problems and order as the simulation, and its total equals the script's "Kerugian sebelum".
 - The totals come from `scripts/simulate.py`, pasted as printed, and the script printed no warnings. When the solution has phases, the per-phase table says whether each later phase pays for itself, and the file says so in one sentence.
 - Freed staff time is shown but excluded from the cash total.
-- The file says which figures must be checked with the real business owner.
 - The copy has no em dashes and no buzzwords, and the only bold text is the net gain row.

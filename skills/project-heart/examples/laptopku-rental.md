@@ -172,10 +172,14 @@ Biaya awal Rp85,00 jt kembali dalam sekitar 7,5 bulan (skenario realistis). Sete
 
 Artinya bagi pemilik: mulai dari fase 1 dan 2. Rapor per unit dan agen AI di fase 3 dibuat setelah fase 2 terbukti, atau dicari versi yang lebih murah.
 
-### Yang perlu dicek ke pemilik bisnis
+### Asumsi yang dipakai
 
-1. Berapa jam per hari admin habis untuk rekap dan mencari data?
-2. Berapa persen penyewa telat, dan berapa denda yang benar-benar tertagih?
-3. Berapa kuota dan tarif kelebihan cetak printer B2B, dan apakah meterannya dicatat tiap bulan?
-4. Berapa unit masuk servis per bulan, dan berapa hari rata-rata?
-5. Berapa unit hilang atau tidak kembali dalam setahun, dan berapa nilainya?
+Angka di bawah adalah prediksi untuk bisnis fiktif ini. Ganti dengan data asli kalau nanti ada.
+
+| Pertanyaan | Jawaban prediksi | Dasar |
+|---|---|---|
+| Berapa jam per hari admin habis untuk rekap dan mencari data? | Sekitar 2,5 jam per admin per hari, tiga admin, jadi 7,5 jam per hari | Menyalin transaksi dari chat ke Excel, mencari foto KTP di grup WhatsApp, mencocokkan stok tiap sore |
+| Berapa persen penyewa telat, dan berapa denda yang benar-benar tertagih? | 50 dari 210 sewa perorangan per bulan (25%), rata-rata 2 hari, denda Rp50 rb per hari, separuh tertagih | Admin lupa atau sungkan menagih pelanggan langganan |
+| Berapa kuota dan tarif kelebihan cetak printer B2B? | Kuota 2.000 lembar, pemakaian rata-rata 2.500 lembar, tarif Rp300 per lembar, sepertiga tertagih | Meteran hanya dicatat kalau teknisi sempat datang |
+| Berapa unit masuk servis per bulan, dan berapa hari rata-rata? | 13 unit per bulan, rata-rata 21 hari | Menunggu suku cadang, klaim garansi sering lupa diurus |
+| Berapa unit hilang dalam setahun, dan berapa nilainya? | 3 unit: 2 MacBook Air (sekitar Rp34 jt) dan 1 printer (sekitar Rp2 jt), total Rp36 jt | Foto e-KTP yang diganti, klien kecil yang tidak mengembalikan unit |

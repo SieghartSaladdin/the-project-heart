@@ -86,7 +86,7 @@ Ask in your own words, for example:
 - "Find the problems an app should solve for a small laundry chain, and simulate the payback"
 - "Simulasikan penghematan dan keuntungan kalau bisnis ini pakai AI agent untuk balas chat pelanggan"
 
-All figures in a simulation are estimates until checked with the real business owner. The skill ends every simulation with the questions to ask.
+Every simulation ends with the assumptions it used. In prediction mode the skill answers them itself (each assumption with a concrete value and its basis) and asks nothing. For a real business the user filled in, it lists them as questions for the owner.
 
 ## License
 

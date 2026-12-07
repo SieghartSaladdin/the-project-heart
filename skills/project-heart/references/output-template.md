@@ -67,9 +67,27 @@ Target 3 bulan: <3-4 target terukur>
 
 <Opsional, satu kalimat: arti hasilnya bagi pemilik, misalnya untungnya tipis dan opsi murah perlu dicoba dulu.>
 
+<Bagian penutup tergantung siapa yang mengisi data bisnis. Pilih salah satu.>
+
+<Mode prediksi, atau bisnis fiktif, atau pengguna menjawab "terserah": jangan bertanya. Isi sendiri.>
+
+### Asumsi yang dipakai
+
+<Satu kalimat: angka di bawah adalah prediksi, ganti dengan data asli kalau nanti ada.>
+
+| Pertanyaan | Jawaban prediksi | Dasar |
+|---|---|---|
+| <Pertanyaan untuk angka (A) yang paling memengaruhi hasil> | <Jawaban konkret yang sama dengan angka di simulasi, misalnya "13 unit per bulan, rata-rata 21 hari"> | <Alasan singkat atau sumber> |
+
+<Tiga sampai lima baris untuk angka (A) yang paling memengaruhi hasil.>
+
+<Jika masih ada angka (A) lain: tabel kedua "Asumsi lain" dengan kolom Angka | Nilai | Dasar, satu baris per angka, jadi setiap angka (A) muncul sekali. Jangan gabung banyak angka dalam satu baris.>
+
+<Mode isi sendiri untuk bisnis nyata (milik pengguna atau klien): pemiliknya bisa ditanya.>
+
 ### Yang perlu dicek ke pemilik bisnis
 
-<Tiga sampai lima pertanyaan untuk angka (A) yang paling memengaruhi hasil.>
+<Tiga sampai lima pertanyaan untuk angka (A) yang paling memengaruhi hasil, masing-masing dengan nilai yang dipakai sekarang.>
 
 <Jika masih ada angka (A) lain: tabel singkat "Asumsi lain" dengan kolom Angka | Nilai | Dipakai di.>
 ```

@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "the-project-heart",
   "displayName": "The Project Heart",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Give an app a reason to exist. Tell a business as a founder's story, find the problems in its current workflow that cost money, match each one to a solution that fits, from a cleaner spreadsheet to an AI agent, and simulate losses before, gains after, operating cost, and payback.",
   "keywords": ["business-case", "simulation", "roi", "payback", "web-app", "ai-agent", "workflow", "case-study"],
   "suggestedPrompts": [

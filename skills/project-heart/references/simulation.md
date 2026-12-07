@@ -46,6 +46,8 @@ Pick the case that fits and say which one in the file:
 | The owner or the user builds it | Their hours × an hourly rate (A), or 0 if they choose not to count it, stated in the file | Hosting and fees |
 | Ready-made software or an AI service on subscription | Setup or migration cost only, often 0 | The subscription per month plus usage fees |
 
+When the business is predicted, look up the price as well (freelance or agency rates for that scope in that city) and tag it (S) or (A/S). If no price is found, estimate it from days of work × a day rate, tag it (A), and give that basis; do not leave it as a question.
+
 With a build cost of 0 the script reports the net gain from the first month instead of a payback period.
 
 ## Phases
@@ -81,6 +83,9 @@ python3 scripts/simulate.py inputs.json
 
 Each item takes `before` and either `after` or `rate` (the share of the loss removed); the script works out the rest. It prints, with `###` headings ready to paste under part 4: a summary per problem, the operating cost table, the monthly totals, the three scenarios, and a closing sentence on payback. It warns (on stderr, exit code 1) when the operating cost breakdown does not add up, a rate is outside 0 to 1, or a loss grows after the change. The input format is at the top of the script. Paste its output as printed instead of retyping figures.
 
-## Mark what needs checking
+## Close with the assumptions
 
-End with the five or so (A) figures that move the result most, phrased as questions for the owner ("How many units go to repair each month, and for how many days?").
+List every (A) figure once at the end. How depends on who filled in the business:
+
+- Predicted, fictional, or "terserah": answer the questions yourself. Write each of the five or so (A) figures that move the result most as a question with a concrete predicted answer that matches the figures used ("How many units go to repair each month? 13 units, about 21 days each"), plus its basis. Ask the user nothing.
+- A real business the user filled in: phrase the same figures as questions for the owner, each with the value used now.

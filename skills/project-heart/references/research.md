@@ -34,7 +34,7 @@ When the user lets you predict the business, research its profile before the pro
 
 Work out the profile from these: units × price × occupancy × days = revenue. Keep the calculation visible in the founder story table, so a reader can check it.
 
-Losses are the hardest part to source, because few owners publish them. Build each loss from sourced pieces where you can (a sourced no-show rate × a sourced price), and tag it (A/S). When a rate has no source at all, choose a conservative one, tag it (A), and put it in the closing questions.
+Losses are the hardest part to source, because few owners publish them. Build each loss from sourced pieces where you can (a sourced no-show rate × a sourced price), and tag it (A/S). When a rate has no source at all, choose a conservative one, tag it (A), and list it in the closing section.
 
 ## How to use what you find
 
@@ -42,7 +42,7 @@ Losses are the hardest part to source, because few owners publish them. Build ea
 - Prefer official pages (regulators, the vendor's own pricing page) over blogs. Note the date: fees and wages change every year, so use the figure in force for the period simulated.
 - When sources disagree, give the range and pick one figure, saying why.
 - Vendor surveys are evidence of a pattern, not of a rate. Say "vendor survey" next to them.
-- When nothing is found, keep the assumption, tag it (A), and add it to the questions for the owner.
+- When nothing is found, keep the assumption, tag it (A), and list it in the closing section.
 - Prices in another currency: tag the price (S), use a recent central bank rate (for rupiah, Bank Indonesia's JISDOR) or tag the rate (A), and tag the result (A/S).
 - When several vendors price the same thing, use the one the business would most likely pick (local, billed in rupiah, fits the scale), and name one alternative.
 - Never fill a gap with a made-up citation or a guessed statistic.
