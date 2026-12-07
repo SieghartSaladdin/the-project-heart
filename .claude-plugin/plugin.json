@@ -1,7 +1,7 @@
 {
   "name": "the-project-heart",
   "displayName": "The Project Heart",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "license": "MIT",
   "repository": "https://github.com/SieghartSaladdin/the-project-heart",
   "description": "Help a developer pick a web app or AI agent project that solves a real business problem. Find what breaks in a business's conventional tools, decide per problem between Excel/SOP, a web app, or an agentic AI, describe what to build, and write a portfolio-ready case study with monthly savings (staff hours, money recovered, running cost).",
