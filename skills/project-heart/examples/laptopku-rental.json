@@ -3,21 +3,120 @@
   "currency": "Rp",
   "unit": "jt",
   "decimal": ",",
-  "build_cost": 85,
   "opex_monthly": 3,
   "opex_breakdown": [
-    {"item": "Server dan domain", "calc": "VPS + backup (A)", "value": 0.5},
-    {"item": "WhatsApp API", "calc": "1.500 pesan × Rp357 + PPN (S)", "value": 0.6},
-    {"item": "Verifikasi e-KYC", "calc": "60 pelanggan baru × Rp6 rb (S)", "value": 0.35},
-    {"item": "Maintenance", "calc": "15% biaya pembuatan per tahun ÷ 12 (S)", "value": 1.05},
-    {"item": "Cadangan", "calc": "", "value": 0.5}
+    {
+      "item": "Server dan domain",
+      "calc": "VPS dan backup (A)",
+      "value": 0.5,
+      "phase": 1
+    },
+    {
+      "item": "WhatsApp API",
+      "calc": "1.500 pesan utility × Rp356,65 + PPN 11% (S)",
+      "value": 0.6,
+      "phase": 2
+    },
+    {
+      "item": "Verifikasi e-KYC",
+      "calc": "60 pelanggan baru × ±Rp6 rb (A/S)",
+      "value": 0.35,
+      "phase": 1
+    },
+    {
+      "item": "Maintenance",
+      "calc": "15% × Rp85 jt per tahun ÷ 12 (A)",
+      "value": 1.05,
+      "phase": 1
+    },
+    {
+      "item": "Cadangan",
+      "calc": "(A)",
+      "value": 0.5,
+      "phase": 1
+    }
   ],
   "items": [
-    {"problem": "Unit lama di servis", "feature": "Tiket servis, peringatan lebih dari 7 hari", "type": "revenue", "before": 5.4, "after": 0},
-    {"problem": "Rekap manual oleh admin", "feature": "Scan QR, laporan otomatis", "type": "capacity", "before": 6.5, "after": 2.0},
-    {"problem": "Unit dibawa kabur", "feature": "Verifikasi KTP dan selfie, deposit", "type": "cost", "before": 3.0, "after": 0.6},
-    {"problem": "Tagihan bocor", "feature": "Denda otomatis, 3 foto wajib, input meteran", "type": "revenue", "before": 6.5, "after": 1.95},
-    {"problem": "Tidak ada jejak perubahan data", "feature": "Log aktivitas, persetujuan pemilik", "type": "cost", "before": 1.85, "after": 0.55},
-    {"problem": "Unit merugi tetap dipertahankan", "feature": "Rapor laba per unit", "type": "cost", "before": 0.7, "after": 0}
+    {
+      "problem": "Rekap manual oleh admin",
+      "feature": "Scan QR, laporan otomatis",
+      "type": "capacity",
+      "before": 6.5,
+      "after": 2.0,
+      "phase": 1
+    },
+    {
+      "problem": "Tagihan bocor: denda telat",
+      "feature": "Denda otomatis, pengingat WhatsApp",
+      "type": "revenue",
+      "before": 2.5,
+      "rate": 0.7,
+      "phase": 1
+    },
+    {
+      "problem": "Tagihan bocor: kerusakan oleh penyewa",
+      "feature": "3 foto wajib saat serah terima",
+      "type": "revenue",
+      "before": 1.0,
+      "rate": 0.7,
+      "phase": 1
+    },
+    {
+      "problem": "Tagihan bocor: kelebihan cetak printer",
+      "feature": "Input meteran, agen AI membaca foto meteran",
+      "type": "revenue",
+      "before": 3.0,
+      "rate": 0.7,
+      "phase": 2
+    },
+    {
+      "problem": "Unit lama di servis",
+      "feature": "Tiket servis, peringatan lebih dari 7 hari",
+      "type": "revenue",
+      "before": 5.4,
+      "after": 0,
+      "phase": 2
+    },
+    {
+      "problem": "Unit dibawa kabur",
+      "feature": "Verifikasi KTP dan selfie, deposit",
+      "type": "cost",
+      "before": 3.0,
+      "rate": 0.8,
+      "phase": 1
+    },
+    {
+      "problem": "Tidak ada jejak perubahan data",
+      "feature": "Log aktivitas, persetujuan pemilik",
+      "type": "cost",
+      "before": 1.85,
+      "after": 0.55,
+      "phase": 1
+    },
+    {
+      "problem": "Unit merugi tetap dipertahankan",
+      "feature": "Rapor laba per unit",
+      "type": "cost",
+      "before": 0.7,
+      "after": 0,
+      "phase": 3
+    }
+  ],
+  "phases": [
+    {
+      "phase": 1,
+      "name": "Data unit, verifikasi, denda, log",
+      "build_cost": 35
+    },
+    {
+      "phase": 2,
+      "name": "Invoice, meteran, WhatsApp, servis",
+      "build_cost": 30
+    },
+    {
+      "phase": 3,
+      "name": "Rapor unit, portal B2B, agen AI",
+      "build_cost": 20
+    }
   ]
 }

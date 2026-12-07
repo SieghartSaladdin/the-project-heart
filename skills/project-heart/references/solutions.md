@@ -10,9 +10,15 @@ Keep a feature only if you can answer all three:
 2. Which problem disappears because of it?
 3. How much money does that save or earn each month?
 
+## From the current way of working to the new one
+
+State the change in one line: how the business works today, and how it will work after. Any jump is allowed if it solves the problems at a cost the business can carry. A business on spreadsheets can go straight to an AI agent when its main loss is unanswered customer messages; another may only need its spreadsheet cleaned up. Let the problems decide, not a fixed order of tools.
+
 ## Pick the kind of solution
 
-| Kind | Use it when |
+The kinds below are examples, not a menu to choose from in order. Combine them, skip them, or use something else that fits.
+
+| Kind (example) | Fits when |
 |---|---|
 | Clean up the current spreadsheet | The loss is small and the team will not change tools |
 | Low-code (AppSheet and similar) | Simple records and forms, few integrations |

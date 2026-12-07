@@ -14,13 +14,17 @@ Search for inputs that have public data before assuming them. A sourced input ma
 | Identity verification prices | Operating cost of onboarding checks | "e-KYC price per verification" |
 | Data protection law and penalties | Risk of storing ID documents in chats | "UU PDP sanksi denda" |
 | Ready-made software prices | Comparison with a custom build | "Odoo pricing per user" |
+| AI agent and chatbot prices | Operating cost of an AI solution | "chatbot WhatsApp AI harga per bulan", "LLM API pricing per million tokens" |
 | Custom development and maintenance prices | Build cost, maintenance share | "biaya pembuatan web app custom" |
 | Industry benchmarks | Context for losses and targets | "rental fleet utilization benchmark", "ACFE report to the nations" |
 
 ## How to use what you find
 
-- Prefer official pages (regulators, the vendor's own pricing page) over blogs. Note the date: fees and wages change every year.
+- Open the page before citing it. A figure taken only from a search snippet is (A), not (S).
+- Prefer official pages (regulators, the vendor's own pricing page) over blogs. Note the date: fees and wages change every year, so use the figure in force for the period simulated.
 - When sources disagree, give the range and pick one figure, saying why.
 - Vendor surveys are evidence of a pattern, not of a rate. Say "vendor survey" next to them.
 - When nothing is found, keep the assumption, tag it (A), and add it to the questions for the owner.
+- Prices in another currency: tag the price (S), use a recent central bank rate (for rupiah, Bank Indonesia's JISDOR) or tag the rate (A), and tag the result (A/S).
+- When several vendors price the same thing, use the one the business would most likely pick (local, billed in rupiah, fits the scale), and name one alternative.
 - Never fill a gap with a made-up citation or a guessed statistic.

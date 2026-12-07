@@ -4,26 +4,42 @@
 Usage:
     python3 simulate.py inputs.json
 
+Prints Markdown with ### headings, ready to paste under "## 4." of the
+output file. Warnings go to stderr and make the exit code 1.
+
 Input JSON (amounts in one unit, for example millions of rupiah):
 {
   "lang": "id",              # "id" or "en": language of the printed labels
   "currency": "Rp",
   "unit": "jt",              # printed after amounts
   "decimal": ",",            # decimal separator in the output
-  "build_cost": 85,
-  "opex_monthly": 3,
-  "opex_breakdown": [        # optional; a warning is printed if it does not add up
-    {"item": "Server", "calc": "VPS + backup", "value": 0.5}
+  "build_cost": 85,          # one-off cost; 0 for a subscription with no setup fee
+  "opex_monthly": 3,         # running cost per month, including any subscription
+  "opex_breakdown": [        # optional; printed as a table, and checked against opex_monthly
+    {"item": "Server", "calc": "VPS + backup (A)", "value": 0.5}
   ],
   "items": [
     {"problem": "Units stuck in repair", "feature": "Repair ticket with alert",
-     "type": "revenue", "before": 5.4, "after": 0}
+     "type": "revenue", "before": 5.4, "after": 0},
+    {"problem": "Late fees not charged", "feature": "Automatic fees",
+     "type": "revenue", "before": 2.5, "rate": 0.7}
   ]
 }
 
-"type" is "revenue" (money not earned or not collected), "cost" (money spent or
-lost), or "capacity" (staff time freed; shown but kept out of the cash total).
-"before" and "after" are monthly losses, both positive numbers.
+Each item is one problem, or one part of a problem. Give either "after"
+(the monthly loss that remains) or "rate" (the share of the loss removed,
+0 to 1); with "rate", after = before × (1 − rate).
+"type" is "revenue" (money not earned or not collected; for goods, count
+the margin, not the selling price), "cost" (money spent or lost), or
+"capacity" (staff time freed; shown but kept out of the cash total).
+A problem with two effects is split into two items.
+
+Optional phases: give items and opex_breakdown entries a "phase" number, and
+add "phases": [{"phase": 1, "name": "...", "build_cost": 35}, ...]. The
+script then prints a table comparing the result after each phase, so you can
+see whether a later phase (for example an AI agent) pays for itself. With
+"phases", build_cost is the sum of the phase costs. Entries without a phase
+count from phase 1.
 """
 
 import json
@@ -31,14 +47,16 @@ import sys
 
 LABELS = {
     "id": {
-        "per_problem": "Per masalah",
-        "problem": "Masalah", "feature": "Fitur", "effect": "Dampak",
+        "per_problem": "Ringkasan per masalah",
+        "problem": "Masalah", "feature": "Solusi", "effect": "Dampak",
         "before": "Rugi sebelum", "after": "Rugi sesudah", "gain": "Untung",
         "revenue": "Pendapatan naik", "cost": "Biaya turun", "capacity": "Waktu staf",
+        "opex_title": "Biaya operasional per bulan",
+        "item": "Komponen", "calc": "Hitungan", "total": "Total",
         "totals": "Total per bulan",
         "loss_before": "Kerugian sebelum", "loss_after": "Kerugian sesudah",
         "difference": "Selisih",
-        "capacity_out": "Waktu staf yang terbebas, tidak dihitung sebagai uang",
+        "capacity_out": "Dikurangi waktu staf yang terbebas (bukan uang tunai)",
         "cash": "Uang yang benar-benar didapat",
         "opex": "Biaya operasional",
         "net": "Untung bersih",
@@ -51,19 +69,29 @@ LABELS = {
         "c_realistic": "Biaya turun + pendapatan naik",
         "c_full": "Semua, termasuk waktu staf",
         "never": "tidak balik modal",
-        "summary": "Biaya pembuatan {build} kembali dalam sekitar {months} bulan (skenario realistis). Setelah itu untung bersih sekitar {year} per tahun.",
-        "no_payback": "Pada skenario realistis, untung bersih tidak positif, jadi biaya pembuatan {build} tidak kembali.",
+        "summary": "Biaya awal {build} kembali dalam sekitar {months} bulan (skenario realistis). Setelah itu untung bersih sekitar {year} per tahun.",
+        "summary_free": "Tidak ada biaya awal, jadi untung bersih {month} per bulan (sekitar {year} per tahun) langsung terasa sejak bulan pertama (skenario realistis).",
+        "no_payback": "Pada skenario realistis untung bersih tidak positif, jadi biaya awal {build} tidak kembali.",
+        "conservative_note": "Skenario konservatif hanya menghitung biaya yang turun dan tidak menghitung pendapatan yang naik, jadi skenario ini bisa tidak balik modal walaupun skenario realistis untung.",
+        "capacity_note": "Angka dalam kurung adalah waktu staf yang terbebas, bukan uang tunai.",
+        "phases_title": "Hasil per fase (kumulatif, skenario realistis)",
+        "until_phase": "Sampai fase", "upfront": "Biaya awal", "phase": "Fase",
+        "phase_drops": "Fase {k} menurunkan untung bersih dari {a} ke {b} per bulan, jadi fase ini tidak menutup biayanya sendiri.",
+        "phase_slower": "Fase {k} menambah untung bersih, tetapi balik modal jadi lebih lama ({a} ke {b} bulan).",
+        "phase_best": "Balik modal paling cepat dicapai dengan berhenti di fase {k} ({m} bulan).",
         "per_month": "/bulan",
     },
     "en": {
-        "per_problem": "Per problem",
-        "problem": "Problem", "feature": "Feature", "effect": "Effect",
+        "per_problem": "Summary per problem",
+        "problem": "Problem", "feature": "Solution", "effect": "Effect",
         "before": "Loss before", "after": "Loss after", "gain": "Gain",
         "revenue": "Higher revenue", "cost": "Lower cost", "capacity": "Staff time",
+        "opex_title": "Operating cost per month",
+        "item": "Item", "calc": "Calculation", "total": "Total",
         "totals": "Monthly totals",
         "loss_before": "Loss before", "loss_after": "Loss after",
         "difference": "Difference",
-        "capacity_out": "Freed staff time, not counted as cash",
+        "capacity_out": "Minus freed staff time (not cash)",
         "cash": "Cash actually gained",
         "opex": "Operating cost",
         "net": "Net gain",
@@ -76,8 +104,16 @@ LABELS = {
         "c_realistic": "Lower cost + higher revenue",
         "c_full": "Everything, including staff time",
         "never": "never",
-        "summary": "The build cost of {build} is paid back in about {months} months (realistic scenario). After that the net gain is about {year} a year.",
-        "no_payback": "In the realistic scenario the net gain is not positive, so the build cost of {build} is never paid back.",
+        "summary": "The upfront cost of {build} is paid back in about {months} months (realistic scenario). After that the net gain is about {year} a year.",
+        "summary_free": "There is no upfront cost, so the net gain of {month} a month (about {year} a year) starts in the first month (realistic scenario).",
+        "no_payback": "In the realistic scenario the net gain is not positive, so the upfront cost of {build} is never paid back.",
+        "conservative_note": "The conservative scenario counts lower costs only, not higher revenue, so it can show no payback even when the realistic scenario is profitable.",
+        "capacity_note": "Figures in brackets are freed staff time, not cash.",
+        "phases_title": "Result per phase (cumulative, realistic scenario)",
+        "until_phase": "Up to phase", "upfront": "Upfront cost", "phase": "Phase",
+        "phase_drops": "Phase {k} lowers the net gain from {a} to {b} a month, so it does not pay for itself.",
+        "phase_slower": "Phase {k} adds net gain, but payback gets longer ({a} to {b} months).",
+        "phase_best": "The fastest payback comes from stopping after phase {k} ({m} months).",
         "per_month": "/month",
     },
 }
@@ -87,7 +123,11 @@ TYPES = ("revenue", "cost", "capacity")
 
 def fmt(value, cfg, sign=False, money=True, digits=2):
     value = round(float(value), digits)
-    text = f"{abs(value):,.{digits}f}".rstrip("0").rstrip(".")
+    if value == 0 and money:
+        return "0"
+    text = f"{abs(value):,.{digits}f}"
+    if money and abs(value) == int(abs(value)):
+        text = f"{int(abs(value)):,}"
     text = text.replace(",", "\0").replace(".", cfg["decimal"])
     text = text.replace("\0", "." if cfg["decimal"] == "," else ",")
     if money:
@@ -109,40 +149,73 @@ def main(path):
         "decimal": data.get("decimal", ","),
     }
     L = LABELS.get(data.get("lang", "id"), LABELS["id"])
-    items = data["items"]
-    build = float(data["build_cost"])
-    opex = float(data["opex_monthly"])
-    warnings = []
+    h = "#" * int(data.get("heading_level", 3))
+    phases = sorted(data.get("phases") or [], key=lambda p: p["phase"])
+    if phases:
+        build = sum(float(p.get("build_cost", 0)) for p in phases)
+        if "build_cost" in data and abs(float(data["build_cost"]) - build) > 0.005:
+            warnings_pre = [f"build_cost {data['build_cost']} differs from the sum of phase costs {build}"]
+        else:
+            warnings_pre = []
+    else:
+        build = float(data.get("build_cost", 0))
+        warnings_pre = []
+    opex = float(data.get("opex_monthly", 0))
+    warnings = list(warnings_pre)
 
     gains = {t: 0.0 for t in TYPES}
     rows = []
-    for item in items:
+    for item in data["items"]:
+        name = item.get("problem", "?")
         kind = item.get("type")
         if kind not in TYPES:
-            warnings.append(f"'{item.get('problem')}': type must be one of {', '.join(TYPES)}")
+            warnings.append(f"'{name}': type must be one of {', '.join(TYPES)}")
             continue
-        before, after = float(item["before"]), float(item["after"])
+        before = float(item["before"])
+        if "rate" in item:
+            rate = float(item["rate"])
+            if not 0 <= rate <= 1:
+                warnings.append(f"'{name}': rate must be between 0 and 1")
+            after = round(before * (1 - rate), 2)
+        elif "after" in item:
+            after = float(item["after"])
+        else:
+            warnings.append(f"'{name}': give either 'after' or 'rate'")
+            continue
         if after > before:
-            warnings.append(f"'{item['problem']}': loss after is larger than loss before")
-        gain = before - after
+            warnings.append(f"'{name}': loss after is larger than loss before")
+        gain = round(before - after, 2)
         gains[kind] += gain
         rows.append((item, before, after, gain))
+
+    out = []
+    out.append(f"{h} {L['per_problem']}\n")
+    has_phase = bool(phases)
+    pcol = f" {L['phase']} |" if has_phase else ""
+    out.append(f"| {L['problem']} | {L['feature']} |{pcol} {L['effect']} | {L['before']} | {L['after']} | {L['gain']} |")
+    out.append("|---|---|" + ("---:|" if has_phase else "") + "---|---:|---:|---:|")
+    for item, before, after, gain in rows:
+        pval = f" {item.get('phase', 1)} |" if has_phase else ""
+        out.append(
+            f"| {item['problem']} | {item.get('feature', '')} |{pval} {L[item['type']]} | "
+            f"{fmt(-before, cfg)} | {fmt(-after, cfg)} | "
+            + (f"({fmt(gain, cfg, sign=True)})" if item["type"] == "capacity" else fmt(gain, cfg, sign=True))
+            + " |"
+        )
+    if any(item["type"] == "capacity" for item, *_ in rows):
+        out.append("\n" + L["capacity_note"])
 
     breakdown = data.get("opex_breakdown") or []
     if breakdown:
         total = round(sum(float(b["value"]) for b in breakdown), 4)
         if abs(total - opex) > 0.005:
             warnings.append(f"operating cost breakdown adds up to {total}, not {opex}")
-
-    out = []
-    out.append(f"## {L['per_problem']}\n")
-    out.append(f"| {L['problem']} | {L['feature']} | {L['effect']} | {L['before']} | {L['after']} | {L['gain']} |")
-    out.append("|---|---|---|---:|---:|---:|")
-    for item, before, after, gain in rows:
-        out.append(
-            f"| {item['problem']} | {item.get('feature', '')} | {L[item['type']]} | "
-            f"{fmt(-before, cfg)} | {fmt(-after, cfg)} | {fmt(gain, cfg, sign=True)} |"
-        )
+        out.append(f"\n{h} {L['opex_title']}\n")
+        out.append(f"| {L['item']} | {L['calc']} | {cfg['currency']}{L['per_month']} |")
+        out.append("|---|---|---:|")
+        for b in breakdown:
+            out.append(f"| {b['item']} | {b.get('calc', '')} | {fmt(b['value'], cfg)} |")
+        out.append(f"| {L['total']} | | {fmt(total, cfg)} |")
 
     loss_before = sum(r[1] for r in rows)
     loss_after = sum(r[2] for r in rows)
@@ -150,7 +223,7 @@ def main(path):
     cash = gains["revenue"] + gains["cost"]
     net = cash - opex
 
-    out.append(f"\n## {L['totals']}\n")
+    out.append(f"\n{h} {L['totals']}\n")
     out.append(f"| | {cfg['currency']}{L['per_month']} |")
     out.append("|---|---:|")
     out.append(f"| {L['loss_before']} | {fmt(-loss_before, cfg)} |")
@@ -167,25 +240,63 @@ def main(path):
         ("realistic", gains["cost"] + gains["revenue"]),
         ("full", gains["cost"] + gains["revenue"] + gains["capacity"]),
     ]
-    out.append(f"\n## {L['scenarios']}\n")
+    out.append(f"\n{h} {L['scenarios']}\n")
     out.append(f"| {L['scenario']} | {L['counts']} | {L['gain_month']} | {L['net_month']} | {L['payback']} | {L['net_year']} |")
     out.append("|---|---|---:|---:|---:|---:|")
+    conservative_fails = False
     for key, gain in scenarios:
         s_net = gain - opex
-        payback = fmt(build / s_net, cfg, money=False, digits=1) if s_net > 0 else L["never"]
+        if s_net > 0:
+            payback = fmt(build / s_net, cfg, money=False, digits=1)
+        else:
+            payback = L["never"]
+            conservative_fails = conservative_fails or key == "conservative"
         out.append(
-            f"| {L[key]} | {L['c_' + key]} | {fmt(gain, cfg)} | {fmt(s_net, cfg)} | "
-            f"{payback} | {fmt(s_net * 12, cfg, digits=1)} |"
+            f"| {L[key]} | {L['c_' + key]} | {fmt(gain, cfg, sign=True)} | {fmt(s_net, cfg, sign=True)} | "
+            f"{payback} | {fmt(s_net * 12, cfg, sign=True)} |"
         )
 
-    if net > 0:
+    if phases:
+        out.append(f"\n{h} {L['phases_title']}\n")
+        out.append(f"| {L['until_phase']} | {L['upfront']} | {L['gain_month']} | {L['opex']} | {L['net_month']} | {L['payback']} |")
+        out.append("|---|---:|---:|---:|---:|---:|")
+        results = []
+        for p in phases:
+            k = p["phase"]
+            p_build = sum(float(q.get("build_cost", 0)) for q in phases if q["phase"] <= k)
+            p_gain = sum(g for it, b, a, g in rows if it["type"] != "capacity" and it.get("phase", 1) <= k)
+            p_opex = sum(float(b["value"]) for b in breakdown if b.get("phase", 1) <= k) if breakdown else opex
+            p_net = p_gain - p_opex
+            p_pay = fmt(p_build / p_net, cfg, money=False, digits=1) if p_net > 0 else L["never"]
+            label = f"{k}. {p['name']}" if p.get("name") else str(k)
+            out.append(f"| {label} | {fmt(p_build, cfg)} | {fmt(p_gain, cfg, sign=True)} | {fmt(-p_opex, cfg)} | {fmt(p_net, cfg, sign=True)} | {p_pay} |")
+            results.append((k, p_net, p_build / p_net if p_net > 0 else None))
+        notes = []
+        for (k0, n0, m0), (k1, n1, m1) in zip(results, results[1:]):
+            if n1 < n0:
+                notes.append(L["phase_drops"].format(k=k1, a=fmt(n0, cfg), b=fmt(n1, cfg)))
+            elif m0 is not None and m1 is not None and m1 > m0:
+                notes.append(L["phase_slower"].format(k=k1, a=fmt(m0, cfg, money=False, digits=1), b=fmt(m1, cfg, money=False, digits=1)))
+        paying = [(m, k) for k, n, m in results if m is not None]
+        if paying and len(results) > 1:
+            m, k = min(paying)
+            if k != results[-1][0]:
+                notes.append(L["phase_best"].format(k=k, m=fmt(m, cfg, money=False, digits=1)))
+        if notes:
+            out.append("\n" + " ".join(notes))
+
+    if net > 0 and build > 0:
         out.append("\n" + L["summary"].format(
             build=fmt(build, cfg),
             months=fmt(build / net, cfg, money=False, digits=1),
-            year=fmt(net * 12, cfg, digits=1),
+            year=fmt(net * 12, cfg),
         ))
+    elif net > 0:
+        out.append("\n" + L["summary_free"].format(month=fmt(net, cfg), year=fmt(net * 12, cfg)))
     else:
         out.append("\n" + L["no_payback"].format(build=fmt(build, cfg)))
+    if conservative_fails and net > 0:
+        out.append("\n" + L["conservative_note"])
 
     print("\n".join(out))
     for w in warnings:

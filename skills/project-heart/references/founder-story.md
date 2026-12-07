@@ -18,7 +18,7 @@ Break revenue into volume × price, as in the example. The simulation reuses the
 
 ## Fictional or real
 
-- Real business: use the owner's numbers and tag them (S) with "from the owner" as the source.
+- Real business: use the owner's numbers and tag them (S: pemilik). Assume what the owner did not give, and tag it (A).
 - Fictional business: say so in the first line of the output. Keep it plausible by anchoring a few inputs to public data (local minimum wage, market rental prices) and tag those (S).
 
 ## Keep it short

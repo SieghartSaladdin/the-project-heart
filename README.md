@@ -6,12 +6,16 @@ It runs on Claude Code and Antigravity with the same skill. The skill files are 
 
 ## What it does
 
-The skill `project-heart` works in four stages:
+The skill starts with a short interview when the request is vague (for example just "bisnis sewa laptop"): real or fictional, how the business runs today, the story, scale and city, the pain the owner feels, and the scope. Each question comes with example answers, and "terserah" is a valid reply. A detailed request skips the interview.
+
+Then `project-heart` works in four stages:
 
 1. **Founder story.** The business described from the owner's side: what it sells, to whom, how it earns (volume × price), the team, and the tools it uses today.
 2. **Workflow and problems.** One full cycle of the work, step by step, with every place money or time leaks. Problems are ranked by monthly loss, and the top five are kept.
-3. **Problems solved.** Each problem gets the smallest feature that removes most of its loss: a web app, an AI agent, an automation, or ready-made software when that is enough. Each feature says whether it lowers cost, raises revenue, or frees staff time.
-4. **Simulation.** For each problem: loss before, loss after, and gain, each with its calculation. Then totals, operating cost, payback, and three scenarios (conservative, realistic, full).
+3. **Problems solved.** Each problem gets the smallest solution that removes most of its loss. The tool depends on the problem: sometimes a cleaner spreadsheet is enough, sometimes ready-made software, a custom app, or an AI agent, and a business can jump straight from one to another. Each feature says whether it lowers cost, raises revenue, or frees staff time.
+4. **Simulation.** For each problem: loss before, loss after, and gain, each with its calculation. Then totals, operating cost, payback, three scenarios (conservative, realistic, full), and, when the solution comes in phases, a comparison per phase that shows whether a later phase (such as an AI agent) pays for itself.
+
+The output is one Markdown file with these four parts in the same order, so the simulation always comes last.
 
 Rules the skill keeps:
 
@@ -27,8 +31,8 @@ skills/project-heart/
 ├── SKILL.md                       the workflow and rules
 ├── references/
 │   ├── founder-story.md           stage 1
-│   ├── workflow-problems.md       stage 2, with common problems of spreadsheet-run businesses
-│   ├── solutions.md               stage 3, choosing between spreadsheet, low-code, ready software, custom app, AI agent
+│   ├── workflow-problems.md       stage 2, with example gaps for different ways of working
+│   ├── solutions.md               stage 3, choosing a solution, with example tools
 │   ├── simulation.md              stage 4, formulas and scenarios
 │   ├── research.md                which inputs to look up and how to cite them
 │   └── output-template.md         the Markdown file the skill writes
@@ -41,7 +45,7 @@ skills/project-heart/
 
 ## Example
 
-For a fictional laptop, PC, and printer rental with 200 units, the simulation finds Rp23.95 million a month in losses. A web app brings that down to Rp5.1 million. After setting aside freed staff time and Rp3 million a month in operating cost, the net gain is Rp11.35 million a month, so a Rp85 million build pays back in about 7.5 months. See [`examples/laptopku-rental.md`](skills/project-heart/examples/laptopku-rental.md).
+For a fictional laptop, PC, and printer rental with 200 units, the simulation finds Rp23.95 million a month in losses. The chosen solution (a web app, with an AI agent in a later phase) brings that down to Rp5.1 million. After setting aside freed staff time and Rp3 million a month in operating cost, the net gain is Rp11.35 million a month, so a Rp85 million build pays back in about 7.5 months. See [`examples/laptopku-rental.md`](skills/project-heart/examples/laptopku-rental.md).
 
 Run the calculator yourself:
 
@@ -76,7 +80,7 @@ agy plugin list
 
 Ask in your own words, for example:
 
-- "Bikinin studi kasus bisnis rental perangkat IT supaya web app aku ada gunanya"
+- "Bikinin studi kasus bisnis rental perangkat IT supaya aplikasi aku ada gunanya"
 - "Find the problems an app should solve for a small laundry chain, and simulate the payback"
 - "Simulasikan penghematan dan keuntungan kalau bisnis ini pakai AI agent untuk balas chat pelanggan"
 

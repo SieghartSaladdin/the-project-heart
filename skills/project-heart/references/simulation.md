@@ -30,13 +30,33 @@ gain       = loss before − loss after
 
 Classify each gain:
 
-- `revenue`: money that was never earned or never collected (idle units rented out, fees charged)
+- `revenue`: money that was never earned or never collected (idle units rented out, fees charged). For goods, count the margin (price minus product cost and platform fees), not the selling price
 - `cost`: money that was spent or lost (stolen units, repairs paid under warranty, fraud)
 - `capacity`: staff time freed. Shown, but kept out of the cash total
 
+A problem with two effects (part revenue, part cost) becomes two items in the script input, one per effect. A problem with several parts (late fees, damage, overuse) becomes one item per part, so the script adds them up.
+
+## Build cost
+
+Pick the case that fits and say which one in the file:
+
+| Case | Build cost | Operating cost |
+|---|---|---|
+| A developer or agency builds it | Their price per phase | Hosting, fees, maintenance (about 10 to 15% of the build cost a year) |
+| The owner or the user builds it | Their hours × an hourly rate (A), or 0 if they choose not to count it, stated in the file | Hosting and fees |
+| Ready-made software or an AI service on subscription | Setup or migration cost only, often 0 | The subscription per month plus usage fees |
+
+With a build cost of 0 the script reports the net gain from the first month instead of a payback period.
+
+## Phases
+
+When the solution comes in phases, give each item and each operating cost entry a `phase` number, and list the phases with their cost in `phases`. The script then adds a table with the result after each phase. Use it to answer questions such as "is the AI agent worth adding?". The script adds a line when a later phase lowers the net gain or makes payback slower, and names the phase with the fastest payback; repeat that conclusion in one sentence for the owner.
+
+When two phases attack the same loss, do not count the loss twice. Split it into the parts each phase removes (for example chats lost during office hours, fixed by the web app in phase 1, and chats lost at night, fixed by the AI agent in phase 2), and make each part its own item.
+
 ## Operating cost and payback
 
-List what the solution costs to run each month, with its own calculation: hosting, messaging fees per message, identity checks per new customer, maintenance (about 10 to 15% of the build cost a year), and a buffer.
+List what the solution costs to run each month, with its own calculation: hosting, subscriptions, messaging fees per message, AI usage, identity checks per new customer, maintenance, and a buffer. Put them in `opex_breakdown`; the script prints them as a table.
 
 ```
 net per month = (revenue gains + cost gains) − operating cost
@@ -47,7 +67,7 @@ Report three scenarios so the reader can see the range:
 
 | Scenario | Counts |
 |---|---|
-| Conservative | Cost gains only |
+| Conservative | Cost gains only. When most of the gain comes from higher sales, this scenario can show no payback; the script adds a line saying so |
 | Realistic | Cost and revenue gains. Use this one in proposals |
 | Full | Adds freed staff time |
 
@@ -59,7 +79,7 @@ Write the inputs to a JSON file and run:
 python3 scripts/simulate.py inputs.json
 ```
 
-The script prints the totals table and the three scenarios in Markdown, and warns when the operating cost breakdown does not add up. The input format is at the top of the script. Copy its output into the file instead of retyping figures.
+Each item takes `before` and either `after` or `rate` (the share of the loss removed); the script works out the rest. It prints, with `###` headings ready to paste under part 4: a summary per problem, the operating cost table, the monthly totals, the three scenarios, and a closing sentence on payback. It warns (on stderr, exit code 1) when the operating cost breakdown does not add up, a rate is outside 0 to 1, or a loss grows after the change. The input format is at the top of the script. Paste its output as printed instead of retyping figures.
 
 ## Mark what needs checking
 
