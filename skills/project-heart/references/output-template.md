@@ -1,93 +1,143 @@
 # Output template
 
-Write the file in the user's language. The skeleton below is in Indonesian; translate the labels for other languages. Keep the four parts in this order, with the simulation last. The only bold text is the net gain row printed by the script. No em dashes.
+Write the file in the user's language. The skeleton below is in Indonesian; translate the headings and labels for other languages. It must render on GitHub: Mermaid `flowchart` only, no HTML, no em dashes. Bold only the impact numbers, callout prefixes, and totals.
 
-```markdown
-# <Nama bisnis>: studi kasus <solusi yang dipilih>
+````markdown
+# <Nama project>: <apa yang dilakukan, dalam 4-8 kata>
 
-<Satu kalimat: bisnis nyata atau fiktif. Angka (A) adalah asumsi, (S) bersumber.>
+> <Satu kalimat yang menjual: masalah apa yang hilang dan seberapa besar. Contoh: "Web app dan agen AI untuk rental laptop yang membebaskan 93 jam kerja admin per bulan dan menagih denda yang selama ini terlewat.">
+>
+> <Label: Studi kasus fiktif / prediksi dari data publik / bisnis nyata, plus angka apa yang bersumber dan apa yang asumsi. Tag: `(A)` asumsi, `(S)` bersumber, `(A/S)` gabungan.>
 
-## 1. Cerita founder
+## Dampak sekilas
 
-<Dua sampai empat kalimat dari sudut pandang pemilik: apa yang dijual, ke siapa, kenapa memulai, apa yang paling dikhawatirkan.>
+| Jam admin terbebas | Uang diselamatkan | Biaya jalan | Hemat bersih (uang) |
+|---:|---:|---:|---:|
+| **<jam>/bulan** | **<uang>/bulan** | <biaya>/bulan | **<bersih>/bulan** |
 
-| Data | Nilai |
+| Fase | Yang dibangun | Hemat uang/bulan | Status |
+|---:|---|---:|---|
+| 1 | <cakupan, maks 8 kata> | <"Tambahan fase ini (uang)" dari simulate.py> | <2-6 kata: Bangun sekarang / Bangun setelah fase 1 / Tunda: ukur <apa> dulu> |
+
+<Tanpa paragraf di bagian ini. Alasan, syarat, dan pilihan desain (misalnya kenapa tidak pakai QRIS) masuk ke bagian 3 dan 4.>
+
+## 1. Bisnisnya
+
+| Parameter | Nilai |
 |---|---|
-| Produk/jasa | |
-| Aset atau stok | |
+| Usaha dan lokasi | |
+| Pelanggan | |
+| Aset / stok | |
 | Tim | |
-| Omzet per bulan | <jumlah × harga per segmen> |
+| Omzet/bulan | <volume × harga per segmen> |
+| Utilisasi | <terpakai dari kapasitas, jika ada kerugian permintaan> |
+| Alat sekarang | |
 
-## 2. Workflow sekarang dan masalahnya
+<3-4 kalimat "sehari di bisnis ini", hanya dari fakta di tabel.>
 
-Cara kerja sekarang: <apa yang dipakai dan di mana informasi hilang, misalnya "catatan di Excel dan pesanan lewat chat">
+## 2. Masalahnya
 
-| Langkah kerja | Siapa dan pakai apa | Yang sering salah |
+```mermaid
+flowchart LR
+    subgraph Now["Sekarang: <alat saat ini>"]
+        N1["<Tahap>: <titik gagal>"] --> N2["<Tahap>: <titik gagal>"]
+        N2 --> N3["<Tahap>: <titik gagal>"]
+    end
+    subgraph New["Sesudah: <solusi>"]
+        T1["<Perubahan 1>"] --> T2["<Perubahan 2>"]
+        T2 --> T3["<Perubahan 3>"]
+    end
+    Now ==> New
+```
+
+| No | Masalah | Di mana macetnya | Rugi/bulan |
+|---:|---|---|---:|
+| 1 | <nama persis, dipakai di semua bagian> | | <dari simulate.py> |
+
+> **Cukup Excel/SOP (tidak dibangun):** <masalah yang 70%+ selesai dengan Sheet/Form/SOP, beserta caranya.>
+
+> **Di luar ranah aplikasi:** <risiko yang tetap ada dengan alat apa pun.>
+
+## 3. Keputusan solusi
+
+| Masalah | Solusi | Kenapa bukan opsi lain |
 |---|---|---|
-| <pesan, serah terima, tagih, kembali, servis, ...> | | |
+| | Web app / Agen AI | |
 
-| No | Masalah utama | Rugi/bulan |
-|---|---|---:|
-| 1 | | |
-| | Total | |
+> **Software siap pakai:** <nama, harga dengan sumber, dan celah konkret yang tersisa. Jujur kalau software itu sebenarnya cukup.>
 
-<Satu baris: masalah yang tidak bisa diselesaikan aplikasi, jika ada.>
+> **Pilihan desain:** <opsional: keputusan yang menekan biaya jalan, misalnya transfer dengan kode unik alih-alih QRIS, beserta angkanya.>
 
-## 3. Masalah yang diselesaikan
+## 4. Yang dibangun
 
-Cara kerja baru: <apa yang berubah, misalnya "pesanan dan stok tercatat di satu sistem, chat pelanggan dijawab agen AI">
+| Fase | Cakupan | Target 3 bulan |
+|---:|---|---|
+| 1 | <MVP> | <1-2 metrik terukur> |
 
-Kenapa bukan opsi yang lebih murah: <satu sampai tiga kalimat: opsi yang lebih murah dan alasan opsi itu tidak cukup, atau saran mencoba opsi murah dulu>
+**Use case**
 
-| No | Fitur | Cara kerjanya | Dampak |
-|---|---|---|---|
-| 1 | | | <biaya turun / pendapatan naik / waktu staf> |
+```mermaid
+flowchart LR
+    A1["<Aktor kiri: pelanggan, agen AI>"]
+    subgraph Sistem["<Nama sistem>"]
+        UC1(["<Kata kerja + objek>"])
+        UC2(["<Use case fase lanjut> (fase 2)"])
+    end
+    A2["<Aktor kanan: admin, pemilik, tugas terjadwal>"]
+    A1 --- UC1
+    UC2 --- A2
+```
 
-| Fase | Isi | Biaya |
-|---|---|---:|
-| 1 | | |
+**Fitur MVP**
 
-Target 3 bulan: <3-4 target terukur>
+- <Fitur>: <masalah yang diselesaikan>
 
-## 4. Simulasi kerugian dan keuntungan
+**Alur utama**
 
-### <Masalah 1>
+1. <langkah>
 
-| | Hitungan | Rp/bulan |
-|---|---|---:|
-| Sebelum | <jumlah × frekuensi × biaya per kejadian ÷ periode, dengan tag (A)/(S)> | −<rugi> |
-| Sesudah (<fitur>) | <tingkat perbaikan dan hasilnya> | −<sisa rugi> |
-| Untung | | +<untung> |
+**Tabel data inti**
 
-<Ulangi untuk setiap masalah utama.>
+| Tabel | Kolom kunci |
+|---|---|
+| | |
 
-<Tempel seluruh keluaran scripts/simulate.py apa adanya. Isinya sudah memakai heading ###: Ringkasan per masalah, Biaya operasional per bulan, Total per bulan, Skenario, Hasil per fase (jika ada fase), dan kalimat penutup tentang balik modal.>
+```mermaid
+flowchart LR
+    <arsitektur singkat: web app, database, agen, layanan luar>
+```
 
-<Jika ada fase, satu kalimat: fase mana yang paling cepat balik modal, dan apakah fase berikutnya layak.>
+## 5. Simulasi penghematan
 
-<Opsional, satu kalimat: arti hasilnya bagi pemilik, misalnya untungnya tipis dan opsi murah perlu dicoba dulu.>
+<Tempel seluruh keluaran scripts/simulate.py apa adanya.>
 
-<Bagian penutup tergantung siapa yang mengisi data bisnis. Pilih salah satu.>
+<Pilih salah satu penutup:>
 
-<Mode prediksi, atau bisnis fiktif, atau pengguna menjawab "terserah": jangan bertanya. Isi sendiri.>
+### Asumsi kunci sensitif
 
-### Asumsi yang dipakai
-
-<Satu kalimat: angka di bawah adalah prediksi, ganti dengan data asli kalau nanti ada.>
-
-| Pertanyaan | Jawaban prediksi | Dasar |
+| Parameter | Nilai dipakai | Kalau berubah |
 |---|---|---|
-| <Pertanyaan untuk angka (A) yang paling memengaruhi hasil> | <Jawaban konkret yang sama dengan angka di simulasi, misalnya "13 unit per bulan, rata-rata 21 hari"> | <Alasan singkat atau sumber> |
-
-<Tiga sampai lima baris untuk angka (A) yang paling memengaruhi hasil.>
-
-<Jika masih ada angka (A) lain: tabel kedua "Asumsi lain" dengan kolom Angka | Nilai | Dasar, satu baris per angka, jadi setiap angka (A) muncul sekali. Jangan gabung banyak angka dalam satu baris.>
-
-<Mode isi sendiri untuk bisnis nyata (milik pengguna atau klien): pemiliknya bisa ditanya.>
+| <4-6 asumsi (A) yang paling menggerakkan hasil> | | |
 
 ### Yang perlu dicek ke pemilik bisnis
 
-<Tiga sampai lima pertanyaan untuk angka (A) yang paling memengaruhi hasil, masing-masing dengan nilai yang dipakai sekarang.>
+| Pertanyaan | Nilai dipakai sekarang | Dampak ke hasil |
+|---|---|---|
+| <3-5 angka (A) paling sensitif> | | |
 
-<Jika masih ada angka (A) lain: tabel singkat "Asumsi lain" dengan kolom Angka | Nilai | Dipakai di.>
+## 6. Sumber data
+
+| No | Tag | Data | Nilai dan tanggal | Sumber | Dipakai di |
+|---:|---|---|---|---|---|
+| 1 | S | | | [<Penerbit: judul>](<URL halaman data>) | |
+````
+
+## README block
+
+After writing the case study, give the developer a short block to paste into the project README:
+
+```markdown
+## Kenapa project ini ada
+
+<Satu kalimat masalah dan dampaknya.> Studi kasus lengkap, termasuk keputusan web app vs agen AI dan simulasi penghematan: [docs/CASE-STUDY.md](docs/CASE-STUDY.md).
 ```

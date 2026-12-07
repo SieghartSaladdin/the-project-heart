@@ -1,30 +1,34 @@
 # The Project Heart
 
-A skill plugin that gives an app a reason to exist. Many portfolio and demo apps solve nothing, because nobody asked which problem they fix or how much money that problem costs. This skill starts from the business instead: it tells the business as a founder's story, finds the problems in the workflow it runs today, matches each problem to a feature, and simulates the money before and after.
+A skill plugin for developers who want to build a project but keep getting stuck on the first question: what problem should it solve, and should it be a web app or an agentic AI?
+
+Many portfolio apps solve nothing, because nobody asked which problem they fix or what that problem costs. `project-heart` starts from a business instead. It finds where the business's current tools break, keeps only the problems a spreadsheet and an SOP cannot fix, decides per problem between a web app and an AI agent, describes what to build, and simulates the monthly savings. The result is a case study you put in your project repo, so whoever opens it (a recruiter, a client, another developer) sees the reasoning behind the code.
 
 It runs on Claude Code and Antigravity with the same skill. The skill files are in English so instructions to the model stay accurate, and the skill replies in the user's language.
 
 ## What it does
 
-The skill is meant for simulating an app project for a business that does not use a web app or an AI agent yet, such as a laptop rental, a coffee shop, or a padel court. It first asks how to fill in the business: either the user gives the details, or Claude predicts a realistic profile from web research, with a source or a calculation next to every figure.
+You name a business type and a city. Either you fill in the details, or the skill predicts a realistic business from a few focused web searches. The starting point can be paper, Excel, and WhatsApp, or a web app the business already has.
 
-When the user fills it in, the skill runs a short interview: real or fictional, how the business runs today, the story, scale and city, the pain the owner feels, and the scope. Each question comes with example answers, and "terserah" is a valid reply. A detailed request skips the interview.
+The skill then writes one Markdown file, `docs/CASE-STUDY.md` by default:
 
-Then `project-heart` works in four stages:
+- **Opening and impact.** One sentence on what the project does, then staff hours freed, money recovered, running cost, and net saving per month.
+1. **The business.** One fact table plus a few sentences of a day at the business.
+2. **The problems.** A workflow diagram, the problems that survive the Stage-0 filter with their monthly cost, and what a spreadsheet or SOP already fixes.
+3. **Solution decision.** Per problem: web app or agentic AI, and why not the other options. Plus an honest comparison with ready-made software for that niche.
+4. **What gets built.** Build order, MVP features, the main user flow, core data tables, and a small architecture diagram.
+5. **Savings simulation.** Verbatim output from `scripts/simulate.py`, including a web app versus AI agent comparison.
+6. **Sources.** Every sourced figure with a link to the page that holds it.
 
-1. **Founder story.** The business described from the owner's side: what it sells, to whom, how it earns (volume × price), the team, and the tools it uses today.
-2. **Workflow and problems.** One full cycle of the work, step by step, with every place money or time leaks. Problems are ranked by monthly loss, and the top five are kept.
-3. **Problems solved.** Each problem gets the smallest solution that removes most of its loss. The tool depends on the problem: sometimes a cleaner spreadsheet is enough, sometimes ready-made software, a custom app, or an AI agent, and a business can jump straight from one to another. Each feature says whether it lowers cost, raises revenue, or frees staff time.
-4. **Simulation.** For each problem: loss before, loss after, and gain, each with its calculation. Then totals, operating cost, payback, three scenarios (conservative, realistic, full), and, when the solution comes in phases, a comparison per phase that shows whether a later phase (such as an AI agent) pays for itself.
-
-The output is one Markdown file with these four parts in the same order, so the simulation always comes last.
+It also gives you a short block to paste into your project README. Ask for a deck and it turns the case study into slides (PPTX and PDF) following [antislop](https://github.com/miqdadbadjuber/anti-slop) rules for copy, visual design, and data; those rules apply to the deck only.
 
 Rules the skill keeps:
 
-- Every loss figure shows its calculation, and every input is tagged (A) assumption or (S) sourced with a link.
-- Freed staff time is shown but kept out of the cash total.
-- No improvement is 100%, and each rate comes with a reason.
-- Totals come from `scripts/simulate.py`, not from mental arithmetic.
+- **No build cost, no maintenance fee, no payback.** You build it. Only running cost counts: server, database, LLM API, WhatsApp API, payment fees.
+- **Staff time is shown next to money, never mixed in.** Hours freed are valued at wage cost, with a plain note on when they actually become money.
+- **Problems must be real.** Anything a disciplined Google Sheet, Form, or SOP fixes is not built. A held or double-booked slot only counts when it displaced other demand. The same SOP cannot both fix a problem and leave it counted.
+- **An agent has to earn its running cost.** The simulation shows the agent's net separately, so a recruiter can see you did not add AI just because it is AI.
+- **Every number is traceable.** Each input is tagged as an assumption, a sourced figure, or both, and the totals come from the script.
 
 ## Files
 
@@ -32,22 +36,25 @@ Rules the skill keeps:
 skills/project-heart/
 ├── SKILL.md                       the workflow and rules
 ├── references/
-│   ├── founder-story.md           stage 1
-│   ├── workflow-problems.md       stage 2, with example gaps for different ways of working
-│   ├── solutions.md               stage 3, choosing a solution, with example tools
-│   ├── simulation.md              stage 4, formulas and scenarios
+│   ├── business-profile.md        stage 1: fact table and a day at the business
+│   ├── workflow-problems.md       stage 2: walking the workflow, Stage-0 filter, logic checks
+│   ├── solutions.md               stages 3 and 4: web app vs agentic AI, what gets built
+│   ├── simulation.md              stage 5: what is counted and how
 │   ├── research.md                which inputs to look up and how to cite them
-│   └── output-template.md         the Markdown file the skill writes
+│   ├── deck.md                    optional presentation: antislop rules for slides only
+│   └── output-template.md         the case study template and README block
 ├── scripts/
-│   └── simulate.py                totals, scenarios, and payback from a JSON input (Python 3, no dependencies)
+│   └── simulate.py                monthly savings, web app vs agent, per phase (Python 3, no dependencies)
 └── examples/
-    ├── laptopku-rental.md         a finished simulation for a fictional IT equipment rental
-    └── laptopku-rental.json       its input for simulate.py
+    ├── laptopku-rental.md         a finished case study for a fictional laptop rental
+    ├── laptopku-rental.json       its input for simulate.py
+    ├── laptopku-rental.pptx       the same case study as a 12-slide deck
+    └── laptopku-rental.pdf        the deck exported to PDF
 ```
 
 ## Example
 
-For a fictional laptop, PC, and printer rental with 200 units, the simulation finds Rp23.95 million a month in losses. The chosen solution (a web app, with an AI agent in a later phase) brings that down to Rp5.1 million. After setting aside freed staff time and Rp3 million a month in operating cost, the net gain is Rp11.35 million a month, so a Rp85 million build pays back in about 7.5 months. See [`examples/laptopku-rental.md`](skills/project-heart/examples/laptopku-rental.md).
+For a fictional 120-laptop rental in Jakarta that runs on WhatsApp and a shared Google Sheet, the skill leaves handover photos, service reminders, and deposits to a Google Form and an SOP. It builds a web app for booking by serial number, automatic late fees, and an automatic daily recap, which saves **+Rp2,10 jt a month** in money plus 70 admin hours. An AI agent that answers WhatsApp chats frees another 22 hours, but its WhatsApp and LLM fees exceed the orders it saves, so the case study says plainly that it only makes sense if those hours get used. See [`examples/laptopku-rental.md`](skills/project-heart/examples/laptopku-rental.md).
 
 Run the calculator yourself:
 
@@ -82,11 +89,11 @@ agy plugin list
 
 Ask in your own words, for example:
 
-- "Bikinin studi kasus bisnis rental perangkat IT supaya aplikasi aku ada gunanya"
-- "Find the problems an app should solve for a small laundry chain, and simulate the payback"
-- "Simulasikan penghematan dan keuntungan kalau bisnis ini pakai AI agent untuk balas chat pelanggan"
+- "Aku bingung mau bikin project apa, bikinin studi kasus rental laptop di Jakarta, prediksi aja"
+- "Should a laundry chain in Bandung get a web app or an AI agent? I want to show both in my portfolio"
+- "Bisnis ini sudah punya web app booking, masalah apa yang cocok diselesaikan agen AI?"
 
-Every simulation ends with the assumptions it used. In prediction mode the skill answers them itself (each assumption with a concrete value and its basis) and asks nothing. For a real business the user filled in, it lists them as questions for the owner.
+Every case study ends with the assumptions that move the result most. In prediction mode they appear as `Asumsi kunci sensitif`, each with what happens if it changes. For a real business they appear as questions to check with the owner.
 
 ## License
 

@@ -1,55 +1,71 @@
-# Stage 2: workflow and problems
+# Stage 2: problems
 
-Find problems by following the work, not by listing features.
+Find problems by walking the business cycle, not by listing features. Then filter out what free tools, SOPs, or outside risks own, and check that every surviving loss is real.
 
-## How the business works today
+## Walk the cycle
 
-Describe the current way of working in one line, in the business's own terms: what records the work, who touches it, and where information gets lost. Do not force it into a fixed category. Businesses mix tools, and the same tool can be used well or badly.
+Follow one full cycle (for a rental: enquiry → booking → handover → return → billing → daily recap) and ask at each step:
 
-The tool matters less than the gap it leaves. Some gaps, as illustrations:
+1. Who does it, with which tool?
+2. What breaks at real volume or when several people work at once?
+3. How often, and what does one occurrence cost in money or minutes?
 
-| Way of working (examples only) | Gaps it often leaves |
-|---|---|
-| Notes and memory | Records lost, no totals, all knowledge in one person |
-| Spreadsheets and chat groups | Wrong entries, several versions, no status per item, no audit trail |
-| Ready-made software | Special rules do not fit, data split across tools, copying by hand |
-| A custom app | Staff still read, answer, and chase things by hand |
+## Where conventional tools break
 
-Use the rows to spark questions, then write what this business actually does.
+Use this as a prompt, and keep only gaps that fit the business's actual scale.
 
-## Walk the workflow
+| Starting point | Typical gap | Usually solved by |
+|---|---|---|
+| Paper, Excel, WhatsApp | Several staff book the same item at once (double booking) | Web app |
+| Paper, Excel, WhatsApp | Fines, extensions, or extra charges not billed because nobody tracks the time | Web app |
+| Paper, Excel, WhatsApp | Hours spent copying chats into the Sheet and matching bank transfers | Web app |
+| Paper, Excel, WhatsApp | Edits and discounts with no trail or approval | Web app |
+| Any | Many repeated chats about stock, price, and terms | Agentic AI |
+| Any | Enquiries outside working hours lost while stock is idle | Agentic AI |
+| Any | Free-form documents or photos read and typed in by hand at high volume | Agentic AI |
+| Existing web app | Staff still answer customers by hand using data the app already has | Agentic AI |
+| Existing web app | Staff still decide routine cases (approve, assign, follow up) by reading records | Agentic AI |
 
-Walk through one full cycle of the business (a rental from booking to return, an order from quote to payment) and note every step where money, stock, or staff time is lost.
+## Stage-0 filter
 
-For each step, ask:
+Test every problem against a disciplined Google Sheet (`XLOOKUP`, `SUMIF`, conditional formatting), a Google Form with required uploads, and a basic SOP, all at zero cost.
 
-1. Who does it, and with which tool?
-2. What is written down, and where?
-3. What happens when it goes wrong (late, lost, disputed, forgotten)?
-4. How often does it go wrong, and what does one occurrence cost?
+| Result | Examples | Action |
+|---|---|---|
+| Stage 0 solves 70% or more | Handover photos (Form with 3 required photos), service reminders (`=TODAY()-date`), deposit rules, one admin keeping a booking sheet | List under `Cukup Excel/SOP`. Not built, not simulated. |
+| Partial fix | A fine formula in the Sheet catches most late fees, but shift changes still lose some | Deduct the Stage-0 share in `calc`, simulate only the residual. |
+| Needs software | Locking bookings across several staff, automatic charges from recorded times, replies at volume or at night | Keep and simulate. |
+| Exists with any tool | Theft, weak demand, prices above market, supplier delays | List under `Di luar ranah aplikasi`. |
 
-Question 4 produces the loss figure. If the user cannot answer it, write an assumption, tag it (A), and add it to the list of figures to check with the owner.
+## Logic checks
 
-## Problems that come from manual tools
+Run these before any number goes into the simulation. A reviewer who knows the business will look for exactly these.
 
-Businesses that run on spreadsheets, chat groups, and paper tend to show the problems below. Use the list as a prompt, then keep only the ones that fit this business.
+- **Consistency:** no SOP listed under `Cukup Excel/SOP` may fix a problem that is still counted. If "require a deposit" is listed, ghost bookings cannot also be a loss.
+- **Displaced demand:** a held, double-booked, or cancelled slot costs money only when someone else wanted it or a paid substitute was needed. Check utilisation: at 35% occupancy, a held slot rarely blocks anyone.
+- **Idle capacity:** lost demand (an unanswered enquiry) counts only when the item was free at that time.
+- **No double counting:** if two problems share one cause (for example chat copying and chat answering), split the minutes or cases so each is counted once.
+- **Earlier phases first:** a later phase's loss is what remains after the earlier phases and Stage 0. If the phase-1 booking page is public, some night customers book there without the agent; count only those who would not.
+- **Discounts versus theft:** discounts or free hours given without approval are a `cost` the app can stop. Cash taken from the till is theft and stays under `Di luar ranah aplikasi`.
+- **Real source of the loss:** a benchmark such as the ACFE Report to the Nations covers fraud of every kind. A slice of it (for example 0,5% of revenue) is your assumption, tagged (A), and excludes theft.
 
-| Area | Problem |
-|---|---|
-| Data | Wrong entries and broken formulas, several versions of one file, slow search, totals recorded but not individual items |
-| Stock and assets | Unknown location or status of each item, double bookings, items on record that no longer exist, items stuck in repair, idle items |
-| Customers and risk | Fake identities, no shared blacklist, ID photos scattered in chats, no proof of item condition at handover |
-| Billing | Late fees, damage, and overuse not charged; invoices issued late; no profit figure per item or customer |
-| Service and warranty | Repairs paid for while under warranty, lost receipts, missed maintenance |
-| Control | No log of who changed what, knowledge held by one person, no reminders, reports only at month end |
+## Workflow diagram
 
-Evidence for several of these exists, so cite it when it helps the case:
+One Mermaid `flowchart LR` of the cycle, showing where today's tools break and what the new system changes. Keep node labels short (3 to 6 words), always in double quotes, with no HTML or raw `>` inside.
 
-- About 80 to 90% of audited spreadsheets contain significant errors, according to Panko's summary of field audits ([Spreadsheet Errors: What We Know](https://arxiv.org/abs/0802.3457)) (S).
-- Organizations lose about 5% of revenue a year to occupational fraud, and 45% of cases involve missing or overridden internal controls ([ACFE Report to the Nations 2026](https://www.acfe.com/en-us/-/media/files/acfe/pdfs/rttn/2026/2026-report-to-the-nations.pdf)) (S).
+```mermaid
+flowchart LR
+    subgraph Now["Sekarang: WA + Google Sheet"]
+        N1["Chat masuk: malam tak dibalas"] --> N2["Salin ke Sheet: bentrok jadwal"]
+        N2 --> N3["Kembali telat: denda terlewat"]
+    end
+    subgraph New["Sesudah: web app + agen AI"]
+        T1["Agen AI balas 24 jam"] --> T2["Kalender kunci nomor seri"]
+        T2 --> T3["Denda dihitung otomatis"]
+    end
+    Now ==> New
+```
 
-## Rank and keep five or six
+## Rank the problems
 
-Estimate a monthly loss for each problem, sort from largest to smallest, and keep the five or six largest as the main problems. Use the same order in the simulation. When one cause produces several losses, you may present them as one problem with parts, but keep each money effect and each staff-time effect as its own item in the script.
-
-Name problems no app can fix (weak demand, prices above the market, an owner who will not change how the team works) in one line, and leave them out of the simulation.
+List the surviving problems from largest to smallest monthly loss (keep 3 to 6), using the same names in every later section. Put the `Cukup Excel/SOP` and `Di luar ranah aplikasi` callouts right under the list.

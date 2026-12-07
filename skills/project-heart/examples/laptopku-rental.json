@@ -3,120 +3,98 @@
   "currency": "Rp",
   "unit": "jt",
   "decimal": ",",
-  "opex_monthly": 3,
+  "phases": [
+    {"phase": 1, "name": "MVP: booking per nomor seri, serah terima, rekap otomatis"},
+    {"phase": 2, "name": "Denda otomatis dan pengingat WhatsApp"},
+    {"phase": 3, "name": "Agen AI penjawab chat WhatsApp"}
+  ],
   "opex_breakdown": [
     {
-      "item": "Server dan domain",
-      "calc": "VPS dan backup (A)",
-      "value": 0.5,
-      "phase": 1
+      "item": "Server, database, domain, dan backup",
+      "solution": "webapp",
+      "phase": 1,
+      "calc": "VPS 2 GB + PostgreSQL + domain + backup harian (A)",
+      "value": 0.30
     },
     {
-      "item": "WhatsApp API",
-      "calc": "1.500 pesan utility × Rp356,65 + PPN 11% (S)",
-      "value": 0.6,
-      "phase": 2
+      "item": "WhatsApp API: template pengingat",
+      "solution": "webapp",
+      "phase": 2,
+      "calc": "300 pesan utility/bln (A) × USD 0,02 (A, cek rate card Meta) × Rp16.500 (A) × 1,11 ([PPN PMSE efektif 11%](https://pajak.go.id/id/tentang-pajak/digital), S) = Rp0,11 jt (A/S)",
+      "value": 0.11
     },
     {
-      "item": "Verifikasi e-KYC",
-      "calc": "60 pelanggan baru × ±Rp6 rb (A/S)",
-      "value": 0.35,
-      "phase": 1
+      "item": "WhatsApp API: balasan agen",
+      "solution": "agent",
+      "phase": 3,
+      "calc": "1.100 chat × 3 balasan = 3.300 pesan layanan/bln (A) − 1.000 gratis ([Meta, berlaku 1 Okt 2026](https://developers.facebook.com/docs/whatsapp/pricing), S) = 2.300 × USD 0,02 (A) × Rp16.500 (A) × 1,11 (S) = Rp0,84 jt (A/S)",
+      "value": 0.84
     },
     {
-      "item": "Maintenance",
-      "calc": "15% × Rp85 jt per tahun ÷ 12 (A)",
-      "value": 1.05,
-      "phase": 1
-    },
-    {
-      "item": "Cadangan",
-      "calc": "(A)",
-      "value": 0.5,
-      "phase": 1
+      "item": "API LLM agen",
+      "solution": "agent",
+      "phase": 3,
+      "calc": "1.100 chat/bln (A) × Rp300/chat (A)",
+      "value": 0.33
     }
   ],
   "items": [
     {
-      "problem": "Rekap manual oleh admin",
-      "feature": "Scan QR, laporan otomatis",
+      "problem": "Salin booking dari chat WA ke Sheet dan cocokkan transfer",
+      "feature": "Form booking yang langsung mengisi jadwal, stok, dan rekap kas",
+      "solution": "webapp",
       "type": "capacity",
-      "before": 6.5,
-      "after": 2.0,
-      "phase": 1
-    },
-    {
-      "problem": "Tagihan bocor: denda telat",
-      "feature": "Denda otomatis, pengingat WhatsApp",
-      "type": "revenue",
-      "before": 2.5,
-      "rate": 0.7,
-      "phase": 1
-    },
-    {
-      "problem": "Tagihan bocor: kerusakan oleh penyewa",
-      "feature": "3 foto wajib saat serah terima",
-      "type": "revenue",
-      "before": 1.0,
-      "rate": 0.7,
-      "phase": 1
-    },
-    {
-      "problem": "Tagihan bocor: kelebihan cetak printer",
-      "feature": "Input meteran, agen AI membaca foto meteran",
-      "type": "revenue",
-      "before": 3.0,
-      "rate": 0.7,
-      "phase": 2
-    },
-    {
-      "problem": "Unit lama di servis",
-      "feature": "Tiket servis, peringatan lebih dari 7 hari",
-      "type": "revenue",
-      "before": 5.4,
-      "after": 0,
-      "phase": 2
-    },
-    {
-      "problem": "Unit dibawa kabur",
-      "feature": "Verifikasi KTP dan selfie, deposit",
-      "type": "cost",
-      "before": 3.0,
-      "rate": 0.8,
-      "phase": 1
-    },
-    {
-      "problem": "Tidak ada jejak perubahan data",
-      "feature": "Log aktivitas, persetujuan pemilik",
-      "type": "cost",
-      "before": 1.85,
-      "after": 0.55,
-      "phase": 1
-    },
-    {
-      "problem": "Unit merugi tetap dipertahankan",
-      "feature": "Rapor laba per unit",
-      "type": "cost",
-      "before": 0.7,
-      "after": 0,
-      "phase": 3
-    }
-  ],
-  "phases": [
-    {
+      "before": 4.26,
+      "rate": 0.6,
+      "hours": 117,
       "phase": 1,
-      "name": "Data unit, verifikasi, denda, log",
-      "build_cost": 35
+      "calc": "3 admin × 1,5 jam/hari × 26 hari = 117 jam/bln (A) × Rp36,43 rb/jam ([UMP DKI 2026](https://ekonomi.bisnis.com/read/20251224/12/1939424/sah-ump-dki-jakarta-2026-naik-617-tembus-rp572-juta) Rp5,73 jt (S) × 1,10 BPJS (A) ÷ 173 jam)",
+      "limit": "60%; mutasi transfer bank tetap dicek manual sekali sehari dan penyewa walk-in tetap diinput admin"
     },
     {
+      "problem": "Denda telat tidak tertagih",
+      "feature": "Denda dihitung otomatis dari jam kembali, pengingat H-1, dan tagihan terbuka per penyewa",
+      "solution": "webapp",
+      "type": "revenue",
+      "before": 2.70,
+      "rate": 0.6,
       "phase": 2,
-      "name": "Invoice, meteran, WhatsApp, servis",
-      "build_cost": 30
+      "calc": "60 kasus telat/bln (A) × 1,5 hari × Rp100 rb = Rp9,00 jt; rumus denda di Sheet + SOP tagih saat kembali sudah menagih 70% (Stage 0), sisa 30% lolos karena beda shift dan tidak ada catatan jam kembali (A)",
+      "limit": "60%; sebagian penyewa tetap menawar denda dan pemilik memilih memberi keringanan ke pelanggan tetap"
     },
     {
+      "problem": "Double booking unit spek tinggi saat stok penuh",
+      "feature": "Kalender per nomor seri yang menolak jadwal bentrok",
+      "solution": "webapp",
+      "type": "cost",
+      "before": 1.05,
+      "rate": 0.85,
+      "phase": 1,
+      "calc": "3 kasus/bln (A) × Rp350 rb sewa unit pengganti dari rekanan + kurir (A); hanya unit spek tinggi saat musim skripsi dan event, karena di luar itu admin bisa memberi unit lain dari 50% stok yang menganggur",
+      "limit": "85%; penyewa sebelumnya yang telat kembali tetap bisa menggeser jadwal"
+    },
+    {
+      "problem": "Admin menjawab chat berulang soal stok, harga, dan syarat",
+      "feature": "Agen AI membalas chat WA dengan data stok dan harga dari web app",
+      "solution": "agent",
+      "type": "capacity",
+      "before": 1.64,
+      "rate": 0.5,
+      "hours": 45,
       "phase": 3,
-      "name": "Rapor unit, portal B2B, agen AI",
-      "build_cost": 20
+      "calc": "900 chat jam kerja/bln (A) × 3 menit = 45 jam × Rp36,43 rb/jam (A/S)",
+      "limit": "50%; nego harga sewa korporat, komplain, dan kasus kerusakan tetap dioper ke admin"
+    },
+    {
+      "problem": "Pesanan hilang dari chat malam saat unit tersedia",
+      "feature": "Agen AI menjawab 24 jam dan menahan unit 30 menit sampai DP masuk",
+      "solution": "agent",
+      "type": "revenue",
+      "before": 1.50,
+      "rate": 0.5,
+      "phase": 3,
+      "calc": "200 chat malam dan libur/bln (A); 9 calon penyewa pindah ke rental lain sebelum dibalas pagi, saat unit yang diminta sedang menganggur (A); halaman booking fase 1 sudah menangkap sepertiganya (yang mau membuka tautan), sisa 6 × Rp250 rb rata-rata transaksi; sewa laptop nyaris tanpa biaya variabel, jadi dihitung harga penuh (A)",
+      "limit": "50%; sebagian calon penyewa hanya membandingkan harga dan tetap ingin bicara dengan manusia"
     }
   ]
 }

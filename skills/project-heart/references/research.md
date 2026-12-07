@@ -1,48 +1,41 @@
 # Research
 
-Search for inputs that have public data before assuming them. A sourced input makes the whole simulation easier to trust. Tag it (S) and link the page in the output.
+Research only the inputs that move the result. Problem types can be found online; problem frequencies almost never can, so do not spend searches on them.
 
-## What to look up
+## Budget
 
-| Input | Where it shows up | Example query |
+- **User fills in the business:** 1 to 3 searches, only for what the user did not give (wage, tool fees, the ready-made alternative).
+- **Prediction mode:** 3 to 5 searches, combining related terms in one query. Stop once the items below are anchored.
+- Opening a page to verify a figure does not count as a search. Open only pages you expect to cite.
+- If the budget cannot cover everything, drop the lowest-impact item (usually a fee for a design you are avoiding anyway) and keep it (A).
+
+## Worth searching
+
+| Input | Why it matters | Example query |
 |---|---|---|
-| Local minimum wage and payroll costs | Value of staff time | "UMP DKI Jakarta 2026" |
-| Market price of the product or service | Revenue per unit, lost revenue | "harga sewa laptop Jakarta per bulan" |
-| Real fraud or loss patterns in the industry | Size and cause of theft or default | "penggelapan rental KTP palsu" |
-| Payment fees (QRIS, virtual accounts, cards) | Operating cost, cost of deposits | "MDR QRIS 2026", "Xendit pricing virtual account" |
-| Messaging fees (WhatsApp Business API) | Operating cost of reminders | "WhatsApp API Indonesia utility rate" |
-| Identity verification prices | Operating cost of onboarding checks | "e-KYC price per verification" |
-| Data protection law and penalties | Risk of storing ID documents in chats | "UU PDP sanksi denda" |
-| Ready-made software prices | Comparison with a custom build | "Odoo pricing per user" |
-| AI agent and chatbot prices | Operating cost of an AI solution | "chatbot WhatsApp AI harga per bulan", "LLM API pricing per million tokens" |
-| Custom development and maintenance prices | Build cost, maintenance share | "biaya pembuatan web app custom" |
-| Industry benchmarks | Context for losses and targets | "rental fleet utilization benchmark", "ACFE report to the nations" |
+| Local minimum wage (UMP/UMK) | Values staff time, the biggest saving in most projects | "UMP DKI Jakarta 2026" |
+| Core price and typical size | Sets revenue and the size of lost sales | "harga sewa laptop harian Jakarta" |
+| Ready-made software for the niche | The honest comparison the case study needs | "rental software pricing", "aplikasi kasir rental" |
+| Fees of the tools the solution uses | Sets running cost | "WhatsApp Business Platform pricing Indonesia", "MDR QRIS 2026" |
+| Common problems in the niche (optional) | Confirms the problem types are real | "masalah usaha rental laptop manual" |
 
-## Predicting a business
+## Not worth searching
 
-When the user lets you predict the business, research its profile before the problems. Search in the user's language and for the user's city first, then the country, then abroad as a last resort (say so when you do).
+- Small running costs (a basic VPS, backups): assume a local market price, tag (A).
+- How often things go wrong (double bookings per month, late returns): operators do not publish these. Assume conservatively, tag (A), and list the sensitive ones under the closing assumptions.
+- Tools the solution does not use, market size, or industry history.
 
-| What to find | Example query (padel court, Jakarta) | Used for |
-|---|---|---|
-| Price list | "harga sewa lapangan padel Jakarta per jam" | Revenue |
-| Volume or occupancy | "okupansi lapangan padel jam ramai", "berapa cup kopi per hari coffee shop kecil" | Revenue, size of losses |
-| Size of a typical operator | "jumlah lapangan padel per venue Jakarta", "karyawan coffee shop kecil" | Scale, staff |
-| Wages | "UMP DKI Jakarta 2026" | Staff time |
-| Main running costs | "biaya operasional lapangan padel", "HPP kopi per cup" | Margins |
-| Problems owners report | "keluhan pemilik lapangan padel booking bentrok", "masalah usaha coffee shop" | Problems in stage 2 |
-| How bookings, orders, or payments are handled today | "booking lapangan padel lewat WhatsApp" | Current way of working |
+## Judging sources
 
-Work out the profile from these: units × price × occupancy × days = revenue. Keep the calculation visible in the founder story table, so a reader can check it.
+- Student theses and vendor blogs confirm that a problem type exists, but theses almost always conclude "a web app is needed" and vendors are selling. Do not take figures from them as (S) unless they cite data.
+- Prefer official pages: regulators for wages and tax, the vendor's own pricing page for fees. When the vendor page cannot be opened or does not show prices, an aggregator (Capterra and similar), a reseller, or a comparison blog is acceptable: tag the figure (A/S) and name the kind of source.
+- Prices change. Check the date: a cached page may show an old rate (WhatsApp pricing changed on 1 July 2025 and again on 1 October 2026).
 
-Losses are the hardest part to source, because few owners publish them. Build each loss from sourced pieces where you can (a sourced no-show rate × a sourced price), and tag it (A/S). When a rate has no source at all, choose a conservative one, tag it (A), and list it in the closing section.
+## Citation rules
 
-## How to use what you find
-
-- Open the page before citing it. A figure taken only from a search snippet is (A), not (S).
-- Prefer official pages (regulators, the vendor's own pricing page) over blogs. Note the date: fees and wages change every year, so use the figure in force for the period simulated.
-- When sources disagree, give the range and pick one figure, saying why.
-- Vendor surveys are evidence of a pattern, not of a rate. Say "vendor survey" next to them.
-- When nothing is found, keep the assumption, tag it (A), and list it in the closing section.
-- Prices in another currency: tag the price (S), use a recent central bank rate (for rupiah, Bank Indonesia's JISDOR) or tag the rate (A), and tag the result (A/S).
-- When several vendors price the same thing, use the one the business would most likely pick (local, billed in rupiah, fits the scale), and name one alternative.
-- Never fill a gap with a made-up citation or a guessed statistic.
+- Open the page before tagging a figure (S). If it cannot be opened, cite another page with the same figure, or keep it (A).
+- Link to the page that holds the figure, not the site's home page.
+- State the year or date for every sourced price and statutory rate.
+- Foreign prices: the price is (S), the exchange rate is (A), the converted figure is (A/S).
+- Never invent a citation or a statistic.
+- Collect every (S) and (A/S) source in the source table at the end: datum, value and date, publisher with link, and where it is used.

@@ -2,12 +2,21 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "the-project-heart",
   "displayName": "The Project Heart",
-  "version": "0.3.1",
-  "description": "Give an app a reason to exist. Tell a business as a founder's story, find the problems in its current workflow that cost money, match each one to a solution that fits, from a cleaner spreadsheet to an AI agent, and simulate losses before, gains after, operating cost, and payback.",
-  "keywords": ["business-case", "simulation", "roi", "payback", "web-app", "ai-agent", "workflow", "case-study"],
+  "version": "0.4.0",
+  "description": "Help a developer pick a web app or AI agent project that solves a real business problem. Find what breaks in a business's conventional tools, decide per problem between Excel/SOP, a web app, or an agentic AI, describe what to build, and write a portfolio-ready case study with monthly savings (staff hours, money recovered, running cost).",
+  "keywords": [
+    "portfolio",
+    "case-study",
+    "web-app",
+    "ai-agent",
+    "agentic-ai",
+    "business-problem",
+    "workflow",
+    "simulation"
+  ],
   "suggestedPrompts": [
-    "Bikinin studi kasus bisnis rental supaya aplikasi aku ada gunanya",
-    "Find the problems an app should solve for my laundry business",
-    "Simulasikan penghematan dan balik modal aplikasi ini"
+    "Aku bingung mau bikin project apa, bikinin studi kasus rental laptop",
+    "Should this laundry business get a web app or an AI agent?",
+    "Simulasikan penghematan kalau rental ini pakai agen AI buat balas chat WA"
   ]
 }

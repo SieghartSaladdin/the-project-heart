@@ -8,8 +8,8 @@
     {
       "name": "the-project-heart",
       "source": "./",
-      "version": "0.3.1",
-      "description": "Turn a business's costly problems into app features, and simulate the savings, new revenue, and payback."
+      "version": "0.4.0",
+      "description": "Find a real business problem for your web app or AI agent project, decide which one fits, and write a portfolio-ready case study with monthly savings."
     }
   ]
 }

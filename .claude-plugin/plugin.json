@@ -1,10 +1,21 @@
 {
   "name": "the-project-heart",
   "displayName": "The Project Heart",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "license": "MIT",
   "repository": "https://github.com/SieghartSaladdin/the-project-heart",
-  "description": "Give an app a reason to exist. Tell a business as a founder's story, find the problems in its current workflow that cost money, match each one to a solution that fits, from a cleaner spreadsheet to an AI agent, and simulate losses before, gains after, operating cost, and payback.",
-  "keywords": ["business-case", "simulation", "roi", "payback", "web-app", "ai-agent", "workflow", "case-study"],
-  "skills": ["./skills/"]
+  "description": "Help a developer pick a web app or AI agent project that solves a real business problem. Find what breaks in a business's conventional tools, decide per problem between Excel/SOP, a web app, or an agentic AI, describe what to build, and write a portfolio-ready case study with monthly savings (staff hours, money recovered, running cost).",
+  "keywords": [
+    "portfolio",
+    "case-study",
+    "web-app",
+    "ai-agent",
+    "agentic-ai",
+    "business-problem",
+    "workflow",
+    "simulation"
+  ],
+  "skills": [
+    "./skills/"
+  ]
 }

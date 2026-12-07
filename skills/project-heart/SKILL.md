@@ -1,99 +1,109 @@
 ---
 name: project-heart
-description: Simulates an app project for a business that does not use a web app or an AI agent yet (for example a laptop rental, a coffee shop, or a padel court). The user either fills in the business or lets Claude predict it from web research. It tells the business as a founder's story, maps the workflow the business uses today, finds the problems that cost money, matches each problem to a solution that fits (for example a cleaner spreadsheet, ready-made software, a custom app, or an AI agent), and simulates the money before and after (losses, savings, new revenue, operating cost, payback). Use when the user wants to know what an app should solve for a business, wants a realistic case study instead of an empty demo app, or asks to simulate cost reduction, profit, or payback for an app. Also triggers on Indonesian requests such as "simulasi penghematan", "masalah bisnis apa yang bisa diselesaikan aplikasi", "bikin studi kasus aplikasi", "hitung balik modal aplikasi", or "biar aplikasi aku ada gunanya".
+description: Helps a developer pick a web app or AI agent project that solves a real business problem, then writes a portfolio-ready case study for the project repo. It finds what breaks in a business's conventional tools (paper, Excel, WhatsApp) or existing web app, drops what a spreadsheet or SOP already fixes, decides per problem between a web app and an agentic AI, describes what to build, and simulates monthly savings (staff hours, money recovered, running cost; no build cost, since the developer builds it). The developer fills in the business or lets Claude predict it from research. Use when a developer does not know what their app should solve, wants a realistic case study instead of an empty demo, asks whether a feature should be a web app or an AI agent, or wants to show business impact in a portfolio. Also triggers on Indonesian requests such as "bingung mau bikin project apa", "web app atau agentic AI", "bikin studi kasus aplikasi", "simulasi penghematan", or "biar aplikasi aku ada gunanya".
 ---
 
 # project-heart
 
-An app is only worth building when it lowers a business's costs or raises its revenue. This skill keeps that link visible: every feature points to a problem, and every problem has a money figure with its calculation shown.
+Many portfolio apps solve nothing, because nobody asked which problem they fix or what that problem costs. This skill starts from the business: it finds the problems, picks web app or agentic AI per problem, says what to build, and shows the monthly savings. The result is a case study a developer puts in the project repo so recruiters, clients, and other developers see the reasoning behind the code.
 
-Reply in the user's language. Write the output file in the language the user used.
+Reply in the user's language and write the case study in that language.
+
+## Who it is for
+
+- **The user is a developer** looking for a project with a real reason to exist.
+- **The reader is someone opening the repo:** a recruiter, a client, or another developer. They give it a few seconds, so the top of the file has to carry the point, and the reasoning has to survive a reader who knows the business.
 
 ## Rules
 
-- Be brief. Use tables for numbers and short sentences for the rest. No roleplay narration or stage directions unless the user asks for a dialogue.
-- Show where every loss figure comes from: quantity × rate × frequency ÷ period. A number without a calculation is not finished.
-- Tag every input number: (A) for an assumption, (S) for a sourced figure with a link next to it, (S: pemilik) for a figure the owner gave (no link needed), (A/S) for a figure built from both (a sourced price at an assumed exchange rate). Statutory figures such as minimum wage or tax rates are (S), need a link, and must be the ones in force for the period simulated (the next twelve months from today unless the user says otherwise; when next year's figure is not published yet, use this year's and say so), with the year stated. A sourced price that may be out of date is (A/S) with its date. Never present an assumption as fact.
-- Count lost sales of goods at their margin (price minus product cost and platform fees), not at the selling price. For rentals and services with little variable cost, the price is close enough. Goods already delivered but never billed count at full price, since their cost is already spent. Say which one you used.
-- Every feature names the problem it solves, how it works in one sentence, and its effect: lower cost, higher revenue, or freed staff time. A feature that serves two problems appears in both rows.
-- Keep money and staff time apart even when one cause produces both (slow chat replies lose bookings and also eat admin hours): one problem section, two script items.
-- Keep freed staff time apart from cash. It becomes money only if the staff move to paid work or a hire is avoided, so it never goes into the cash total.
-- Count revenue without sales tax (PPN, PBJT, and similar), since the tax is not the owner's money.
-- Lost demand is a loss only where capacity was idle. In a business that is full at peak times, a lost booking at a peak hour is refilled by someone else; count only the slots or seats that stay empty.
-- Improvements are rarely 100%. State the rate (for example 70% of missed charges collected) and one reason it is not higher. A loss can drop to zero only when its cause is removed outright (the loss-making unit is sold); say so in the row.
-- Run the arithmetic through `scripts/simulate.py` and paste its tables. Do not add up totals by hand. The script takes each part of a problem as its own item, so multi-part problems need no hand subtotals.
-- Do not claim the app solves problems no app can solve, such as weak demand or prices above the market. Name them as outside the app's reach.
-- Tool names in this skill (spreadsheets, web apps, AI agents, and so on) are examples. Do not steer every case toward the same tool.
+### Problems must be real
+
+- Every problem comes from the business workflow, not from a feature list. Walk the cycle and find where the current tools break. See `references/workflow-problems.md`.
+- Apply the **Stage-0 filter** to every problem: what share disappears with a disciplined Google Sheet, Google Form, and a basic SOP at zero cost? A problem solved 70% or more goes under `Cukup Excel/SOP` and is not built. A partial fix is deducted first, and only the residual is simulated.
+- Apply the filter consistently. If a Stage-0 SOP is listed (for example "require a 50% deposit"), no problem that SOP fixes may still appear as a loss.
+- A lost booking or a held slot costs money only when it displaces other demand or forces a paid substitute. Lost demand counts only where capacity was idle. In a business that is mostly empty at that hour, a held slot costs almost nothing.
+- Later phases start from what earlier phases leave. If the phase-1 web app already catches part of a problem (for example a public booking page catches some night customers), the agent's loss is only the rest.
+- Risks that exist with any tool (theft, weak demand, prices above market, supplier delays) go under `Di luar ranah aplikasi` and stay out of the numbers.
+- Compare the most relevant ready-made software for that niche by name, price, and the concrete gap it leaves. If it covers the problem well, say so.
+
+### Web app or agentic AI, per problem
+
+- Choose per problem, not per project. See `references/solutions.md` for the criteria.
+- Web app: structured data, clear rules, several people working on the same records, things that must lock or add up (bookings, stock, fines, approvals, reports).
+- Agentic AI: unstructured input (chat, photos, free-form documents), high volume, replies needed outside working hours, or judgment calls an admin makes today.
+- An agent that needs live data sits on top of a web app, so the web app comes first in the build order.
+- Never recommend an agent for volume a person handles in minutes a day (such as 20 documents a month).
+- When the user wants to show an agent but its saving rests on one unmeasured assumption, keep it, and add a measurement gate to the build order (for example "build after one month of chat logs shows at least 10 lost bookings").
+
+### Money
+
+- **No build cost, no maintenance fee, no developer labour, no payback.** The developer builds and maintains the project. `simulate.py` warns if any of these appear.
+- **Running cost** is infrastructure and third-party services only: server, database, domain, LLM API, WhatsApp API, payment fees. Include every fee the design creates, and when one fee dominates, compare a cheaper design (for example bank transfer with a unique code instead of a QRIS fee on every booking).
+- **Staff time** is the main saving for most projects: hours freed × what the business pays per hour. Show it next to money, never mixed in, and state that it becomes money only when the business avoids a hire, cuts a shift, or uses the hours for paid work.
+- Show where every figure comes from: quantity × rate × frequency. Tag every input: (A) assumption, (S) sourced with an inline link and year, (S: pemilik) from the owner, (A/S) built from both. A figure derived from a source by your own ratio (for example "one tenth of the ACFE median") is (A).
+- Count lost sales of goods at margin, not price. For rentals and services with almost no variable cost (a court hour, a laptop day), the price is close enough to the margin; say so. Count revenue without sales tax, and if you cannot tell whether local prices include a regional tax, state your assumption (A). Improvements are rarely 100%: state the rate and one concrete reason it is not higher.
+- Run `scripts/simulate.py` with `calc` and `limit` filled in, and paste its output verbatim. Fix every warning until it exits with code 0.
+
+### Research
+
+- Keep it lean: 3 to 5 focused searches in prediction mode, 1 to 3 when the user gives figures. Opening a page to verify a figure you will cite does not count as a search, but open only pages you expect to cite. Always cover the local wage, the core price, the ready-made alternative for the niche, and the fees of the tools the solution uses. See `references/research.md`.
+- Link to the page that holds the figure, not the site's home page. If you cannot open it, use another page with the same figure or keep it (A).
+- When the official price is not published (a vendor that hides its pricing, a rate card only in a PDF), use the best third-party figure, tag it (A/S), and name the kind of source (reseller, aggregator, competitor blog) next to it.
+- Problem frequencies (how often a double booking happens) are almost never published. Assume them conservatively, tag (A), and list the sensitive ones at the end.
+
+### Writing
+
+- Label a predicted or fictional business clearly at the top. It protects the developer from looking like they invented a client.
+- Technical terms are welcome, since the reader may be a developer, but give each one a short plain explanation the first time.
+- Tables, short labels, and Mermaid `flowchart` diagrams carry the message. No filler, no buzzwords, no em dashes. Bold only the impact numbers, callout prefixes, and totals.
+- Everything must render on GitHub: Mermaid `flowchart` only, no `xychart-beta`, no HTML.
 
 ## Workflow
 
-### Choose how to fill in the business
+### Start
 
-This skill simulates a project for a business that does not use a web app or an AI agent yet, for example a laptop rental, a coffee shop, or a padel court. The business can be filled in two ways. Unless the user already said which, start by asking it, together with the business type and city if those are missing:
+Ask in one short message for whatever is missing, with two or three example answers each, and note that "terserah" or "prediksi aja" is a valid reply:
 
-- **The user fills it in.** They know the business (their own, a client's, or one they imagine) and will give the details. Go to "Interview" below.
-- **You predict it.** The user gives only the business type and city, and you build a realistic profile from public data. Go to "Prediction" below.
+1. Business type and city.
+2. Fill in the business yourself, or let Claude predict it from research.
+3. What you want to show: web app, AI agent, or both. Your stack, if you want the build section to use it.
+4. Starting point: paper, Excel, and WhatsApp, or a web app the business already has.
+5. Problems you already suspect (optional). If given, verify them instead of researching from scratch.
 
-Offer both in one short message with an example of each, and say that "prediksi aja" (or "you decide") picks the second.
+Skip questions the request already answers. A detailed request skips the interview entirely.
 
-### Interview (the user fills it in)
+### Fill in or predict
 
-Ask in one message for what is still missing, at most six short questions. Give each question two or three example answers so the user can reply in a few words, and say that "terserah" is a valid answer.
-
-1. Real or simulated: the user's own business, a client's, one they plan to start, or a fictional case for practice or a portfolio?
-2. Stage: just an idea, running on notes, spreadsheets, and chat, or already on ready-made software?
-3. The story: what it sells, to whom, how long it has run, and what worries the owner most.
-4. Scale and place: units or stock, staff, customers or orders per month, monthly revenue (rough ranges are fine), and the city.
-5. Pain the user already feels, if any: for example lost items, late payments, slow replies, wrong stock.
-6. Scope: the full case study or one part, and any solution they want to test (for example "can an AI agent help?").
-
-A request that already gives the stage, scale, and city needs no questions. Wait for the answer before writing anything. Ask a follow-up only if a missing figure would change the result a lot; otherwise predict it the way the next section describes, and tag it.
-
-- Use every number the user gave, tagged (S: pemilik).
-- If the user answers "terserah" or skips a question, predict that part, and say what you chose in one line of the file's opening note.
-- If the case is fictional, say so in the first line of the file.
-
-### Prediction (you predict it)
-
-Build the business from research, not from imagination. Every figure in the founder story and every loss input must come from a source or be calculated from sourced figures. See "Predicting a business" in `references/research.md` for what to look up.
-
-- Search before writing. Look up, for the business type and city: typical prices, daily or monthly volume, staff count and wages, opening hours, typical costs, and the problems owners in that industry report (news, industry reports, owner interviews, forums).
-- Use the middle of the ranges you find, unless the chosen scale points elsewhere (a small venue sits below the middle price); say the range and which value you used.
-- Tag each figure (S) with a link, or (A/S) when you calculated it from sourced figures. Use (A) only when nothing could be found. Loss rates often have no public source; choose conservative ones.
-- For volumes, which rarely have a public figure, look for proxies before assuming: competitors' unit counts or listings, review counts on maps or marketplaces, opening hours × typical occupancy. A proxy-based figure is (A/S).
-- Pick a scale that is common for that business in that city (a small or mid-sized operator), and say why in one line.
-- Open with one line saying the business is predicted from public data, and how many input figures are (S), (A/S), and (A). Count each input figure once, in the founder story and the loss calculations; improvement rates are estimates by nature, need a reason rather than a tag, and are not counted.
-- Do not ask the user anything after they choose prediction, and do not end with questions. Fill every gap yourself, including the build cost, and close with "Asumsi yang dipakai": each main (A) figure as a question with your concrete answer and its basis.
+- **The user fills it in:** use their numbers and tag them (S: pemilik). Predict missing items and say which in the opening line.
+- **Claude predicts:** research first, pick a realistic operator size for that city and say why in one line, and fill every gap without asking more questions. Open with one line saying the business is predicted from public data and which kinds of figures are sourced (for example wage, prices, tool fees) and which are assumed (problem frequencies).
 
 ### Stages
 
-Then go through the four stages without stopping, unless the user asks to review a stage.
+Run all stages without stopping unless the user asks to review one:
 
-1. **Founder story.** Describe the business from the owner's side: what it sells, to whom, how it earns, the team, and the tools it runs on. See `references/founder-story.md`.
-2. **Workflow and problems.** Describe how the business works today with whatever it uses, walk through the daily work, list where money or time leaks, and rank the problems by monthly loss. Keep the five or six largest as the main problems. See `references/workflow-problems.md`.
-3. **Problems solved.** Describe how the business will work after the change, then for each main problem pick the solution that removes most of its loss, say why a cheaper option falls short, and say whether it lowers cost, raises revenue, or frees staff time. Any tool or mix of tools is fine, and any jump from the current way of working is fine if the problems justify it. See `references/solutions.md`.
-4. **Simulation.** For each problem, show the loss before, the loss after, and the gain, each with its calculation. Then run the script for the totals, operating cost, scenarios, and payback. See `references/simulation.md`.
-
-When web search is available, research the inputs that have public data before inventing them: local wages, payment and messaging fees, software and AI prices, real fraud or loss patterns in the industry, development prices. See `references/research.md`.
+1. **Business profile.** One fact table plus three or four sentences of "a day at this business". See `references/business-profile.md`.
+2. **Problems.** Workflow diagram, problems that survive Stage 0, plus `Cukup Excel/SOP` and `Di luar ranah aplikasi`. See `references/workflow-problems.md`.
+3. **Solution decision.** Per problem: Excel/SOP, web app, or agentic AI, with the reason, and the ready-made comparison. See `references/solutions.md`.
+4. **What gets built.** Build order, use case diagram, MVP features, user flow, core data tables, and a small architecture diagram. See `references/solutions.md`.
+5. **Savings simulation.** `scripts/simulate.py` output verbatim. See `references/simulation.md`.
+6. **Assumptions and sources.** Sensitive assumptions and a source table. See `references/research.md`.
 
 ## Output
 
-Write one Markdown file, `STUDI-KASUS.md` (or a name the user prefers), using `references/output-template.md`. It always has four parts in this order, and the simulation always comes last:
+Write one Markdown file for the project repo, `docs/CASE-STUDY.md` unless the user names another path, following `references/output-template.md`. After writing it, give the developer a three to five line README block that links to it.
 
-1. Founder story: the business, how it earns, the team.
-2. Current workflow and its problems: how the business works today, the steps of the work, and the main problems ranked by monthly loss.
-3. Problems solved: how the business will work after the change, why not a cheaper option, and for each problem the solution and its effect, with phases and three-month targets.
-4. Simulation: before, after, and gain per problem, then the script's tables (summary, operating cost, totals, scenarios, and results per phase when there are phases), then the assumptions: answered by you when the business is predicted or fictional, or as questions for the owner when it is a real business the user filled in.
+If the user asks for a presentation of the case study, read `references/deck.md` and build it after the Markdown file. The deck follows antislop rules for copy, visual design, and data; those rules apply to the deck only, not to the project's code.
 
-If the user asks for only one part, write only that part. `examples/laptopku-rental.md` is a finished example.
+`examples/laptopku-rental.md` is the finished example, with `examples/laptopku-rental.pptx` and `.pdf` as its deck.
 
 Before handing over, check:
 
-- The four parts are in order, and the simulation is last.
-- Every loss row has a calculation, and every input is tagged (A), (S), (S: pemilik), or (A/S), with links for (S).
-- Every (A) figure is listed once in the closing section. Predicted or fictional business: "Asumsi yang dipakai", every row answered, no open questions. Real business the user filled in: the three to five that move the result most as questions for the owner, the rest in a short table.
-- In prediction mode, the opening line counts the (S), (A/S), and (A) input figures.
-- The problem list in part 2 has the same problems and order as the simulation, and its total equals the script's "Kerugian sebelum".
-- The totals come from `scripts/simulate.py`, pasted as printed, and the script printed no warnings. When the solution has phases, the per-phase table says whether each later phase pays for itself, and the file says so in one sentence.
-- Freed staff time is shown but excluded from the cash total.
-- The copy has no em dashes and no buzzwords, and the only bold text is the net gain row.
+- The top of the file is one opening sentence, the impact table, and the phase table (build what, money saved per phase, a 2 to 6 word status). No paragraph there: reasons, conditions, and design choices belong in the solution and build sections. All numbers match the `simulate.py` output.
+- Every built problem survived Stage 0, no Stage-0 SOP fixes a problem that is still counted, and every lost-demand loss happens where capacity was idle.
+- The ready-made alternative is named with a price and a concrete gap.
+- The use case diagram covers every built feature, marks later-phase use cases, and has no use case without a feature.
+- Each problem has one solution type with a reason, and the agent's running cost is compared with what it saves.
+- No build cost, maintenance, developer labour, or payback anywhere in the file.
+- Every (S) and (A/S) input has a link to the data page and a year, and appears in the source table.
+- `simulate.py` exited with code 0 and its output is pasted unchanged.
+- The business is labelled as predicted, fictional, or real.

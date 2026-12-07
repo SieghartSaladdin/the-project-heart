@@ -1,43 +1,73 @@
-# Stage 3: problems solved
+# Stages 3 and 4: solution decision and what gets built
 
-Match each main problem to the smallest feature that removes most of its loss. A feature that cannot be tied to a problem with a money figure does not go in.
+Decide per problem whether it needs Excel/SOP, a web app, or an agentic AI, then describe what the developer builds. This is the section that shows the developer's judgment, so every choice needs a reason a reader can check.
 
-## The three-question test
+## Decision criteria
 
-Keep a feature only if you can answer all three:
+| Choice | Fits when | Does not fit when |
+|---|---|---|
+| **Excel / SOP** | One person maintains the records, low volume, simple formulas, required photo uploads | Several staff change the same records at once, charges must follow recorded times automatically |
+| **Web app** | Structured data with clear rules: bookings, stock, fines, approvals, reports; several users at once; things that must lock or add up | The input is free-form text or images, or the work happens outside working hours |
+| **Agentic AI** | Unstructured input (chat, photos, documents), high volume, replies needed 24 hours, routine judgment an admin makes today | Volume a person handles in minutes a day; the answer needs data that no system holds yet |
+| **Web app + agent** | The agent needs live data (stock, prices, bookings) to act | The web app part alone already removes the problem |
 
-1. Who uses it every day?
-2. Which problem disappears because of it?
-3. How much money does that save or earn each month?
+Rules of thumb:
 
-## From the current way of working to the new one
+- An agent that answers from live data needs a web app underneath, so it goes later in the build order.
+- An agent's running cost (LLM API, WhatsApp API per message) can exceed what it saves. `simulate.py` shows each solution type's net separately; if the agent only pays off when staff time counts, say so plainly.
+- Reading documents that already arrived saves staff time, it does not create revenue.
+- When most of an agent's saving rests on one unmeasured assumption (lost night bookings, say), keep the agent in the build order but add a gate: "build after one or two months of logs show at least N cases". This is honest and reads well in a portfolio.
 
-State the change in one line: how the business works today, and how it will work after. Any jump is allowed if it solves the problems at a cost the business can carry. A business on spreadsheets can go straight to an AI agent when its main loss is unanswered customer messages; another may only need its spreadsheet cleaned up. Let the problems decide, not a fixed order of tools.
+## Decision table
 
-## Pick the kind of solution
+One row per problem, using the exact names from Stage 2:
 
-The kinds below are examples, not a menu to choose from in order. Combine them, skip them, or use something else that fits.
+| Masalah | Solusi | Kenapa bukan opsi lain |
+|---|---|---|
+| Double booking unit spek tinggi saat stok penuh | Web app | 3 admin di 2 shift mengubah jadwal yang sama; Sheet tidak bisa menolak jadwal bentrok |
+| Pesanan hilang dari chat malam saat unit tersedia | Agen AI | Chat datang saat admin pulang; web app saja tetap butuh orang untuk membalas |
 
-| Kind (example) | Fits when |
-|---|---|
-| Clean up the current spreadsheet | The loss is small and the team will not change tools |
-| Low-code (AppSheet and similar) | Simple records and forms, few integrations |
-| Off-the-shelf software (Odoo, Booqable, and similar) | The workflow is standard. Trial it first for two weeks |
-| Custom web app | The workflow is specific (metered billing, contract rules, local payment and chat integrations) or the trial of ready software failed |
-| AI agent | The work is reading or writing unstructured text: answering customer chats, reading photos of meters or receipts, drafting follow-ups, classifying damage reports |
-| Automation (scheduled jobs, webhooks) | A rule runs on a timer or an event: reminders, fines, invoices |
+## Ready-made alternative
 
-Recommend the cheapest kind that solves the problem, and say why the cheaper ones fall short.
+Name the most relevant ready-made software for the niche, its price with a source, and the concrete gap it leaves (for example local payment methods, WhatsApp, or language). If it covers the problems well, say so: an honest "a SaaS would also work, here is why I built it anyway" reads better than a dismissal. Never invent a failed trial to make custom software look necessary.
 
-## Write each match like this
+## What gets built
 
-| Problem | Feature | How it works | Effect | Improvement |
-|---|---|---|---|---|
-| Units stuck in repair for 21 days | Repair ticket with an alert after 7 days and an automatic warranty check | The technician sees overdue tickets, and warranty claims are not forgotten | Higher revenue: units return to rent sooner | Repair time from 21 to 7 days |
-| Late fees not charged | Automatic fees on overdue rentals | The system adds the fee to the bill each day | Higher revenue | 70% of missed fees collected |
+Write this for a developer reader. Keep it short.
 
-The effect is one of three: lower cost, higher revenue, or freed staff time. Give the improvement as a rate, with one reason it is below 100% (people still refuse to pay, honest customers can still default, staff still need to check the data).
+1. **Build order.** A table `Fase | Cakupan | Target 3 bulan`. MVP first (the web app core that the rest depends on), then extensions, then agents. No costs in this table.
+2. **Use case diagram.** Who does what in the system. See "Use case diagram" below.
+3. **MVP features.** One line per feature, each tied to a problem by name. A feature with no problem does not go in.
+4. **User flow.** The main flow in 4 to 6 numbered steps, from the customer's or admin's point of view.
+5. **Core data tables.** The 3 to 6 tables the MVP needs, with their key columns (for example `units(serial, spec, status)`, `bookings(unit_serial, start_at, end_at, status)`).
+6. **Architecture.** One small Mermaid `flowchart` showing the web app, database, agent, and outside services (WhatsApp, payment, LLM). Use the developer's stack if they gave one; otherwise name the parts generically.
 
-## Build in phases
+## Use case diagram
 
-Group the features into two or three phases, cheapest and most foundational first (records and status before reports), and price each phase. Give the business a reason to stop after any phase: three to four measurable targets for the first three months.
+- **Actors:** the people who use the system (customer, admin, owner), the agent when there is one, and scheduled jobs that act on their own (reminders, automatic charges). External services (WhatsApp, payment, LLM) belong in the architecture diagram, not here.
+- **Use cases:** short verb phrases from the actor's point of view ("Booking laptop", "Terima pengembalian"), 6 to 12 in total. Every use case traces to a feature in the build order; a use case with no feature does not go in, and a feature that no actor uses is suspect.
+- **Phases:** mark use cases from a later phase in the label, for example "(fase 3)", so the reader sees what the MVP covers.
+- **Mermaid on GitHub has no use case diagram type,** so draw it as a `flowchart LR`: actors as plain rectangles outside a `subgraph` that stands for the system boundary, use cases as stadium nodes `([...])` inside it, and associations as plain lines `---` without arrows. Put customer-facing actors on the left and staff or scheduled actors on the right to keep lines from crossing.
+
+```mermaid
+flowchart LR
+    Pelanggan["Pelanggan"]
+    Agen["Agen AI"]
+    subgraph Sistem["Web app"]
+        UC1(["Cek ketersediaan"])
+        UC2(["Booking"])
+        UC3(["Tanya stok lewat WhatsApp (fase 3)"])
+        UC4(["Terima pengembalian"])
+        UC5(["Kirim pengingat H-1 (fase 2)"])
+    end
+    Admin["Admin"]
+    Jadwal["Tugas terjadwal"]
+    Pelanggan --- UC1
+    Pelanggan --- UC2
+    Pelanggan --- UC3
+    Agen --- UC3
+    UC4 --- Admin
+    UC5 --- Jadwal
+```
+
+Keep "how it works" claims tied to real mechanisms: a database constraint that rejects overlapping bookings, a scheduled job that sends reminders, a webhook that marks a payment paid, an agent that calls a stock-lookup tool. Do not claim things a spreadsheet already does (formulas, date highlighting, form uploads) as web-app features.
