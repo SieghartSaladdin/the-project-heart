@@ -68,7 +68,7 @@ LABELS = {
         "c_conservative": "Biaya turun saja",
         "c_realistic": "Biaya turun + pendapatan naik",
         "c_full": "Semua, termasuk waktu staf",
-        "never": "tidak balik modal",
+        "never": "tidak balik modal", "immediate": "langsung", "under_one": "kurang dari 1",
         "summary": "Biaya awal {build} kembali dalam sekitar {months} bulan (skenario realistis). Setelah itu untung bersih sekitar {year} per tahun.",
         "summary_free": "Tidak ada biaya awal, jadi untung bersih {month} per bulan (sekitar {year} per tahun) langsung terasa sejak bulan pertama (skenario realistis).",
         "no_payback": "Pada skenario realistis untung bersih tidak positif, jadi biaya awal {build} tidak kembali.",
@@ -77,7 +77,8 @@ LABELS = {
         "phases_title": "Hasil per fase (kumulatif, skenario realistis)",
         "until_phase": "Sampai fase", "upfront": "Biaya awal", "phase": "Fase",
         "phase_drops": "Fase {k} menurunkan untung bersih dari {a} ke {b} per bulan, jadi fase ini tidak menutup biayanya sendiri.",
-        "phase_slower": "Fase {k} menambah untung bersih, tetapi balik modal jadi lebih lama ({a} ke {b} bulan).",
+        "phase_slower": "Fase {k} sendiri butuh {m} bulan untuk menutup biayanya, lebih lama dari fase sebelumnya.",
+        "phase_added": "Tambahan bersih fase ini", "phase_own": "Balik modal fase ini",
         "phase_best": "Balik modal paling cepat dicapai dengan berhenti di fase {k} ({m} bulan).",
         "per_month": "/bulan",
     },
@@ -103,7 +104,7 @@ LABELS = {
         "c_conservative": "Lower cost only",
         "c_realistic": "Lower cost + higher revenue",
         "c_full": "Everything, including staff time",
-        "never": "never",
+        "never": "never", "immediate": "immediate", "under_one": "under 1",
         "summary": "The upfront cost of {build} is paid back in about {months} months (realistic scenario). After that the net gain is about {year} a year.",
         "summary_free": "There is no upfront cost, so the net gain of {month} a month (about {year} a year) starts in the first month (realistic scenario).",
         "no_payback": "In the realistic scenario the net gain is not positive, so the upfront cost of {build} is never paid back.",
@@ -112,7 +113,8 @@ LABELS = {
         "phases_title": "Result per phase (cumulative, realistic scenario)",
         "until_phase": "Up to phase", "upfront": "Upfront cost", "phase": "Phase",
         "phase_drops": "Phase {k} lowers the net gain from {a} to {b} a month, so it does not pay for itself.",
-        "phase_slower": "Phase {k} adds net gain, but payback gets longer ({a} to {b} months).",
+        "phase_slower": "Phase {k} on its own needs {m} months to cover its cost, longer than the phase before.",
+        "phase_added": "Net added by this phase", "phase_own": "Payback of this phase",
         "phase_best": "The fastest payback comes from stopping after phase {k} ({m} months).",
         "per_month": "/month",
     },
@@ -121,13 +123,19 @@ LABELS = {
 TYPES = ("revenue", "cost", "capacity")
 
 
+def months(value, cfg, L):
+    if value is None:
+        return L["never"]
+    if value < 1:
+        return L["under_one"]
+    return fmt(value, cfg, money=False, digits=1)
+
+
 def fmt(value, cfg, sign=False, money=True, digits=2):
     value = round(float(value), digits)
     if value == 0 and money:
         return "0"
     text = f"{abs(value):,.{digits}f}"
-    if money and abs(value) == int(abs(value)):
-        text = f"{int(abs(value)):,}"
     text = text.replace(",", "\0").replace(".", cfg["decimal"])
     text = text.replace("\0", "." if cfg["decimal"] == "," else ",")
     if money:
@@ -246,8 +254,10 @@ def main(path):
     conservative_fails = False
     for key, gain in scenarios:
         s_net = gain - opex
-        if s_net > 0:
-            payback = fmt(build / s_net, cfg, money=False, digits=1)
+        if s_net > 0 and build == 0:
+            payback = L["immediate"]
+        elif s_net > 0:
+            payback = months(build / s_net, cfg, L)
         else:
             payback = L["never"]
             conservative_fails = conservative_fails or key == "conservative"
@@ -258,37 +268,47 @@ def main(path):
 
     if phases:
         out.append(f"\n{h} {L['phases_title']}\n")
-        out.append(f"| {L['until_phase']} | {L['upfront']} | {L['gain_month']} | {L['opex']} | {L['net_month']} | {L['payback']} |")
-        out.append("|---|---:|---:|---:|---:|---:|")
+        out.append(f"| {L['until_phase']} | {L['upfront']} | {L['gain_month']} | {L['opex']} | {L['net_month']} | {L['payback']} | {L['phase_added']} | {L['phase_own']} |")
+        out.append("|---|---:|---:|---:|---:|---:|---:|---:|")
         results = []
+        prev_net = 0.0
         for p in phases:
             k = p["phase"]
+            own_build = float(p.get("build_cost", 0))
             p_build = sum(float(q.get("build_cost", 0)) for q in phases if q["phase"] <= k)
-            p_gain = sum(g for it, b, a, g in rows if it["type"] != "capacity" and it.get("phase", 1) <= k)
-            p_opex = sum(float(b["value"]) for b in breakdown if b.get("phase", 1) <= k) if breakdown else opex
+            p_gain = sum(g for it, b_, a_, g in rows if it["type"] != "capacity" and it.get("phase", 1) <= k)
+            p_opex = sum(float(x["value"]) for x in breakdown if x.get("phase", 1) <= k) if breakdown else opex
             p_net = p_gain - p_opex
-            p_pay = fmt(p_build / p_net, cfg, money=False, digits=1) if p_net > 0 else L["never"]
+            added = p_net - prev_net
+            own_pay = own_build / added if added > 0 else None
+            cum_pay = p_build / p_net if p_net > 0 else None
             label = f"{k}. {p['name']}" if p.get("name") else str(k)
-            out.append(f"| {label} | {fmt(p_build, cfg)} | {fmt(p_gain, cfg, sign=True)} | {fmt(-p_opex, cfg)} | {fmt(p_net, cfg, sign=True)} | {p_pay} |")
-            results.append((k, p_net, p_build / p_net if p_net > 0 else None))
+            out.append(
+                f"| {label} | {fmt(p_build, cfg)} | {fmt(p_gain, cfg, sign=True)} | {fmt(-p_opex, cfg)} | "
+                f"{fmt(p_net, cfg, sign=True)} | {months(cum_pay, cfg, L)} | {fmt(added, cfg, sign=True)} | "
+                f"{months(own_pay, cfg, L) if own_build > 0 or added <= 0 else L['immediate']} |"
+            )
+            results.append((k, p_net, cum_pay, added, own_pay))
+            prev_net = p_net
         notes = []
-        for (k0, n0, m0), (k1, n1, m1) in zip(results, results[1:]):
-            if n1 < n0:
-                notes.append(L["phase_drops"].format(k=k1, a=fmt(n0, cfg), b=fmt(n1, cfg)))
-            elif m0 is not None and m1 is not None and m1 > m0:
-                notes.append(L["phase_slower"].format(k=k1, a=fmt(m0, cfg, money=False, digits=1), b=fmt(m1, cfg, money=False, digits=1)))
-        paying = [(m, k) for k, n, m in results if m is not None]
+        for i, (k, n, cum, added, own) in enumerate(results[1:], start=1):
+            prev_own = results[i - 1][4]
+            if added <= 0:
+                notes.append(L["phase_drops"].format(k=k, a=fmt(results[i - 1][1], cfg), b=fmt(n, cfg)))
+            elif own is not None and prev_own is not None and own > prev_own:
+                notes.append(L["phase_slower"].format(k=k, m=months(own, cfg, L)))
+        paying = [(c, k) for k, n, c, a_, o in results if c is not None]
         if paying and len(results) > 1:
-            m, k = min(paying)
+            c, k = min(paying)
             if k != results[-1][0]:
-                notes.append(L["phase_best"].format(k=k, m=fmt(m, cfg, money=False, digits=1)))
+                notes.append(L["phase_best"].format(k=k, m=months(c, cfg, L)))
         if notes:
             out.append("\n" + " ".join(notes))
 
     if net > 0 and build > 0:
         out.append("\n" + L["summary"].format(
             build=fmt(build, cfg),
-            months=fmt(build / net, cfg, money=False, digits=1),
+            months=months(build / net, cfg, L),
             year=fmt(net * 12, cfg),
         ))
     elif net > 0:

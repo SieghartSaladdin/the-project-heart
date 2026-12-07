@@ -70,4 +70,6 @@ Target 3 bulan: <3-4 target terukur>
 ### Yang perlu dicek ke pemilik bisnis
 
 <Tiga sampai lima pertanyaan untuk angka (A) yang paling memengaruhi hasil.>
+
+<Jika masih ada angka (A) lain: tabel singkat "Asumsi lain" dengan kolom Angka | Nilai | Dipakai di.>
 ```

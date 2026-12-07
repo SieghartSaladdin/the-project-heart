@@ -116,12 +116,12 @@ Target 3 bulan: 100% unit ber-QR, tidak ada perbaikan berbayar untuk unit bergar
 
 | Masalah | Solusi | Fase | Dampak | Rugi sebelum | Rugi sesudah | Untung |
 |---|---|---:|---|---:|---:|---:|
-| Rekap manual oleh admin | Scan QR, laporan otomatis | 1 | Waktu staf | −Rp6,50 jt | −Rp2 jt | (+Rp4,50 jt) |
+| Rekap manual oleh admin | Scan QR, laporan otomatis | 1 | Waktu staf | −Rp6,50 jt | −Rp2,00 jt | (+Rp4,50 jt) |
 | Tagihan bocor: denda telat | Denda otomatis, pengingat WhatsApp | 1 | Pendapatan naik | −Rp2,50 jt | −Rp0,75 jt | +Rp1,75 jt |
-| Tagihan bocor: kerusakan oleh penyewa | 3 foto wajib saat serah terima | 1 | Pendapatan naik | −Rp1 jt | −Rp0,30 jt | +Rp0,70 jt |
-| Tagihan bocor: kelebihan cetak printer | Input meteran, agen AI membaca foto meteran | 2 | Pendapatan naik | −Rp3 jt | −Rp0,90 jt | +Rp2,10 jt |
+| Tagihan bocor: kerusakan oleh penyewa | 3 foto wajib saat serah terima | 1 | Pendapatan naik | −Rp1,00 jt | −Rp0,30 jt | +Rp0,70 jt |
+| Tagihan bocor: kelebihan cetak printer | Input meteran, agen AI membaca foto meteran | 2 | Pendapatan naik | −Rp3,00 jt | −Rp0,90 jt | +Rp2,10 jt |
 | Unit lama di servis | Tiket servis, peringatan lebih dari 7 hari | 2 | Pendapatan naik | −Rp5,40 jt | 0 | +Rp5,40 jt |
-| Unit dibawa kabur | Verifikasi KTP dan selfie, deposit | 1 | Biaya turun | −Rp3 jt | −Rp0,60 jt | +Rp2,40 jt |
+| Unit dibawa kabur | Verifikasi KTP dan selfie, deposit | 1 | Biaya turun | −Rp3,00 jt | −Rp0,60 jt | +Rp2,40 jt |
 | Tidak ada jejak perubahan data | Log aktivitas, persetujuan pemilik | 1 | Biaya turun | −Rp1,85 jt | −Rp0,55 jt | +Rp1,30 jt |
 | Unit merugi tetap dipertahankan | Rapor laba per unit | 3 | Biaya turun | −Rp0,70 jt | 0 | +Rp0,70 jt |
 
@@ -136,7 +136,7 @@ Angka dalam kurung adalah waktu staf yang terbebas, bukan uang tunai.
 | Verifikasi e-KYC | 60 pelanggan baru × ±Rp6 rb (A/S) | Rp0,35 jt |
 | Maintenance | 15% × Rp85 jt per tahun ÷ 12 (A) | Rp1,05 jt |
 | Cadangan | (A) | Rp0,50 jt |
-| Total | | Rp3 jt |
+| Total | | Rp3,00 jt |
 
 ### Total per bulan
 
@@ -147,7 +147,7 @@ Angka dalam kurung adalah waktu staf yang terbebas, bukan uang tunai.
 | Selisih | +Rp18,85 jt |
 | Dikurangi waktu staf yang terbebas (bukan uang tunai) | −Rp4,50 jt |
 | Uang yang benar-benar didapat | +Rp14,35 jt |
-| Biaya operasional | −Rp3 jt |
+| Biaya operasional | −Rp3,00 jt |
 | **Untung bersih** | **+Rp11,35 jt** |
 
 ### Skenario
@@ -160,15 +160,15 @@ Angka dalam kurung adalah waktu staf yang terbebas, bukan uang tunai.
 
 ### Hasil per fase (kumulatif, skenario realistis)
 
-| Sampai fase | Biaya awal | Untung/bulan | Biaya operasional | Bersih/bulan | Balik modal (bulan) |
-|---|---:|---:|---:|---:|---:|
-| 1. Data unit, verifikasi, denda, log | Rp35 jt | +Rp6,15 jt | −Rp2,40 jt | +Rp3,75 jt | 9,3 |
-| 2. Invoice, meteran, WhatsApp, servis | Rp65 jt | +Rp13,65 jt | −Rp3 jt | +Rp10,65 jt | 6,1 |
-| 3. Rapor unit, portal B2B, agen AI | Rp85 jt | +Rp14,35 jt | −Rp3 jt | +Rp11,35 jt | 7,5 |
+| Sampai fase | Biaya awal | Untung/bulan | Biaya operasional | Bersih/bulan | Balik modal (bulan) | Tambahan bersih fase ini | Balik modal fase ini |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1. Data unit, verifikasi, denda, log | Rp35,00 jt | +Rp6,15 jt | −Rp2,40 jt | +Rp3,75 jt | 9,3 | +Rp3,75 jt | 9,3 |
+| 2. Invoice, meteran, WhatsApp, servis | Rp65,00 jt | +Rp13,65 jt | −Rp3,00 jt | +Rp10,65 jt | 6,1 | +Rp6,90 jt | 4,3 |
+| 3. Rapor unit, portal B2B, agen AI | Rp85,00 jt | +Rp14,35 jt | −Rp3,00 jt | +Rp11,35 jt | 7,5 | +Rp0,70 jt | 28,6 |
 
-Fase 3 menambah untung bersih, tetapi balik modal jadi lebih lama (6,1 ke 7,5 bulan). Balik modal paling cepat dicapai dengan berhenti di fase 2 (6,1 bulan).
+Fase 3 sendiri butuh 28,6 bulan untuk menutup biayanya, lebih lama dari fase sebelumnya. Balik modal paling cepat dicapai dengan berhenti di fase 2 (6,1 bulan).
 
-Biaya awal Rp85 jt kembali dalam sekitar 7,5 bulan (skenario realistis). Setelah itu untung bersih sekitar Rp136,20 jt per tahun.
+Biaya awal Rp85,00 jt kembali dalam sekitar 7,5 bulan (skenario realistis). Setelah itu untung bersih sekitar Rp136,20 jt per tahun.
 
 Artinya bagi pemilik: mulai dari fase 1 dan 2. Rapor per unit dan agen AI di fase 3 dibuat setelah fase 2 terbukti, atau dicari versi yang lebih murah.
 

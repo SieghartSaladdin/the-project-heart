@@ -50,13 +50,13 @@ With a build cost of 0 the script reports the net gain from the first month inst
 
 ## Phases
 
-When the solution comes in phases, give each item and each operating cost entry a `phase` number, and list the phases with their cost in `phases`. The script then adds a table with the result after each phase. Use it to answer questions such as "is the AI agent worth adding?". The script adds a line when a later phase lowers the net gain or makes payback slower, and names the phase with the fastest payback; repeat that conclusion in one sentence for the owner.
+When the solution comes in phases, give each item and each operating cost entry a `phase` number, and list the phases with their cost in `phases`. The script then adds a table with the result after each phase. Use it to answer questions such as "is the AI agent worth adding?". Next to the cumulative figures, the table shows what each phase adds on its own and how long that phase alone takes to cover its cost, so a cheap first phase cannot hide an expensive later one. The script adds a line when a later phase lowers the net gain or pays back slower than the one before, and names the phase with the fastest payback; repeat that conclusion in one sentence for the owner.
 
 When two phases attack the same loss, do not count the loss twice. Split it into the parts each phase removes (for example chats lost during office hours, fixed by the web app in phase 1, and chats lost at night, fixed by the AI agent in phase 2), and make each part its own item.
 
 ## Operating cost and payback
 
-List what the solution costs to run each month, with its own calculation: hosting, subscriptions, messaging fees per message, AI usage, identity checks per new customer, maintenance, and a buffer. Put them in `opex_breakdown`; the script prints them as a table.
+List what the solution costs to run each month, with its own calculation: hosting, subscriptions, messaging fees per message, AI usage, identity checks per new customer, maintenance, and a buffer. Include new fees the solution itself creates, such as payment fees (QRIS MDR, virtual account charges) once payments move online. Put them in `opex_breakdown`; the script prints them as a table.
 
 ```
 net per month = (revenue gains + cost gains) − operating cost

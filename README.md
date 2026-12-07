@@ -6,7 +6,9 @@ It runs on Claude Code and Antigravity with the same skill. The skill files are 
 
 ## What it does
 
-The skill starts with a short interview when the request is vague (for example just "bisnis sewa laptop"): real or fictional, how the business runs today, the story, scale and city, the pain the owner feels, and the scope. Each question comes with example answers, and "terserah" is a valid reply. A detailed request skips the interview.
+The skill is meant for simulating an app project for a business that does not use a web app or an AI agent yet, such as a laptop rental, a coffee shop, or a padel court. It first asks how to fill in the business: either the user gives the details, or Claude predicts a realistic profile from web research, with a source or a calculation next to every figure.
+
+When the user fills it in, the skill runs a short interview: real or fictional, how the business runs today, the story, scale and city, the pain the owner feels, and the scope. Each question comes with example answers, and "terserah" is a valid reply. A detailed request skips the interview.
 
 Then `project-heart` works in four stages:
 

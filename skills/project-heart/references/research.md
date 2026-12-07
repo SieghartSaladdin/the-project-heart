@@ -18,6 +18,24 @@ Search for inputs that have public data before assuming them. A sourced input ma
 | Custom development and maintenance prices | Build cost, maintenance share | "biaya pembuatan web app custom" |
 | Industry benchmarks | Context for losses and targets | "rental fleet utilization benchmark", "ACFE report to the nations" |
 
+## Predicting a business
+
+When the user lets you predict the business, research its profile before the problems. Search in the user's language and for the user's city first, then the country, then abroad as a last resort (say so when you do).
+
+| What to find | Example query (padel court, Jakarta) | Used for |
+|---|---|---|
+| Price list | "harga sewa lapangan padel Jakarta per jam" | Revenue |
+| Volume or occupancy | "okupansi lapangan padel jam ramai", "berapa cup kopi per hari coffee shop kecil" | Revenue, size of losses |
+| Size of a typical operator | "jumlah lapangan padel per venue Jakarta", "karyawan coffee shop kecil" | Scale, staff |
+| Wages | "UMP DKI Jakarta 2026" | Staff time |
+| Main running costs | "biaya operasional lapangan padel", "HPP kopi per cup" | Margins |
+| Problems owners report | "keluhan pemilik lapangan padel booking bentrok", "masalah usaha coffee shop" | Problems in stage 2 |
+| How bookings, orders, or payments are handled today | "booking lapangan padel lewat WhatsApp" | Current way of working |
+
+Work out the profile from these: units × price × occupancy × days = revenue. Keep the calculation visible in the founder story table, so a reader can check it.
+
+Losses are the hardest part to source, because few owners publish them. Build each loss from sourced pieces where you can (a sourced no-show rate × a sourced price), and tag it (A/S). When a rate has no source at all, choose a conservative one, tag it (A), and put it in the closing questions.
+
 ## How to use what you find
 
 - Open the page before citing it. A figure taken only from a search snippet is (A), not (S).
